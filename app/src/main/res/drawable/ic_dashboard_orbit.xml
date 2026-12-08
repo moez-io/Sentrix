@@ -1,0 +1,83 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="280dp"
+    android:height="280dp"
+    android:viewportWidth="280"
+    android:viewportHeight="280">
+
+    <!-- Outer orbit -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#3022D3EE"
+        android:strokeWidth="1"
+        android:pathData="M140,10 A130,130 0,1 1,140 270 A130,130 0,1 1,140 10" />
+
+    <!-- Secondary orbit -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#2522D3EE"
+        android:strokeWidth="1"
+        android:pathData="M140,35 A105,105 0,1 1,140 245 A105,105 0,1 1,140 35" />
+
+    <!-- Inner orbit -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#2022D3EE"
+        android:strokeWidth="1"
+        android:pathData="M140,60 A80,80 0,1 1,140 220 A80,80 0,1 1,140 60" />
+
+    <!-- Cyan outer arcs -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#9922D3EE"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M10,140 A130,130 0,0 1,140 10 M270,140 A130,130 0,0 1,140 270" />
+
+    <!-- Violet inner arcs -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#99A78BFA"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M35,140 A105,105 0,0 1,140 35 M245,140 A105,105 0,0 1,140 245" />
+
+    <!-- Radar crosshair -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#2022D3EE"
+        android:strokeWidth="1"
+        android:pathData="M140,0 L140,280 M0,140 L280,140" />
+
+    <!-- Diagonal technical lines -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1522D3EE"
+        android:strokeWidth="1"
+        android:pathData="M48,48 L232,232 M232,48 L48,232" />
+
+    <!-- Cyan orbital particles -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M140,6 A4,4 0,1 1,140 14 A4,4 0,1 1,140 6" />
+
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M270,136 A4,4 0,1 1,270 144 A4,4 0,1 1,270 136" />
+
+    <!-- Violet orbital particles -->
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M140,241 A4,4 0,1 1,140 249 A4,4 0,1 1,140 241" />
+
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M35,136 A4,4 0,1 1,35 144 A4,4 0,1 1,35 136" />
+
+    <!-- Outer calibration marks -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#8022D3EE"
+        android:strokeWidth="1.5"
+        android:pathData="M140,2 L140,9 M140,271 L140,278 M2,140 L9,140 M271,140 L278,140 M42,42 L48,48 M232,232 L238,238 M238,42 L232,48 M42,238 L48,232" />
+
+</vector>

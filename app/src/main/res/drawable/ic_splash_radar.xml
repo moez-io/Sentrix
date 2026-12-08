@@ -1,0 +1,67 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <!-- Outer Circle -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#4022D3EE"
+        android:strokeWidth="1"
+        android:pathData="M120,8
+            A112,112 0,1 1,120,232
+            A112,112 0,1 1,120,8 Z" />
+
+    <!-- Middle Circle -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#3022D3EE"
+        android:strokeWidth="1"
+        android:pathData="M120,30
+            A90,90 0,1 1,120,210
+            A90,90 0,1 1,120,30 Z" />
+
+    <!-- Inner Circle -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#4022D3EE"
+        android:strokeWidth="1"
+        android:pathData="M120,50
+            A70,70 0,1 1,120,190
+            A70,70 0,1 1,120,50 Z" />
+
+    <!-- Radar Crosshair -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#3022D3EE"
+        android:strokeWidth="1"
+        android:pathData="M8,120 L232,120
+            M120,8 L120,232" />
+
+    <!-- Radar Sweep -->
+    <path
+        android:fillColor="#2522D3EE"
+        android:pathData="M120,120 L120,8
+            A112,112 0,0 1,217,64 Z" />
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="1.5"
+        android:pathData="M120,120 L217,64" />
+
+    <!-- Signal Points -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M193,75
+            A3,3 0,1 1,187,75
+            A3,3 0,1 1,193,75 Z" />
+
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M41,145
+            A3,3 0,1 1,35,145
+            A3,3 0,1 1,41,145 Z" />
+
+</vector>

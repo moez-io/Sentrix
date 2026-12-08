@@ -1,0 +1,233 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/bottomNavigation"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="76dp"
+    android:orientation="horizontal"
+    android:gravity="center"
+    android:background="@drawable/bg_navigation"
+    android:paddingStart="6dp"
+    android:paddingEnd="6dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="8dp"
+    android:baselineAligned="false"
+    android:elevation="12dp">
+
+    <!-- ================= HOME ================= -->
+
+    <LinearLayout
+        android:id="@+id/navHome"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:minHeight="58dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/navHomeIcon"
+            android:layout_width="48dp"
+            android:layout_height="34dp"
+            android:padding="5dp"
+            android:background="@drawable/bg_nav_active"
+            app:srcCompat="@drawable/ic_nav_home"
+            app:tint="@color/primary"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/navHomeText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Home"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/primary" />
+
+        <View
+            android:id="@+id/navHomeIndicator"
+            android:layout_width="16dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="5dp"
+            android:background="@drawable/bg_nav_indicator" />
+
+    </LinearLayout>
+
+    <!-- ================= TOOLS ================= -->
+
+    <LinearLayout
+        android:id="@+id/navTools"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:minHeight="58dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/navToolsIcon"
+            android:layout_width="48dp"
+            android:layout_height="34dp"
+            android:padding="5dp"
+            app:srcCompat="@drawable/ic_nav_tools"
+            app:tint="@color/text_secondary"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/navToolsText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Tools"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/text_secondary" />
+
+        <View
+            android:id="@+id/navToolsIndicator"
+            android:layout_width="16dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="5dp"
+            android:background="@drawable/bg_nav_indicator"
+            android:visibility="invisible" />
+
+    </LinearLayout>
+
+    <!-- ================= ACTIVITY ================= -->
+
+    <LinearLayout
+        android:id="@+id/navActivity"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:minHeight="58dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/navActivityIcon"
+            android:layout_width="48dp"
+            android:layout_height="34dp"
+            android:padding="5dp"
+            app:srcCompat="@drawable/ic_nav_activity"
+            app:tint="@color/text_secondary"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/navActivityText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Activity"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/text_secondary" />
+
+        <View
+            android:id="@+id/navActivityIndicator"
+            android:layout_width="16dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="5dp"
+            android:background="@drawable/bg_nav_indicator"
+            android:visibility="invisible" />
+
+    </LinearLayout>
+
+    <!-- ================= MISSIONS ================= -->
+
+    <LinearLayout
+        android:id="@+id/navMissions"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:minHeight="58dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/navMissionsIcon"
+            android:layout_width="48dp"
+            android:layout_height="34dp"
+            android:padding="5dp"
+            app:srcCompat="@drawable/ic_nav_missions"
+            app:tint="@color/text_secondary"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/navMissionsText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Missions"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/text_secondary" />
+
+        <View
+            android:id="@+id/navMissionsIndicator"
+            android:layout_width="16dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="5dp"
+            android:background="@drawable/bg_nav_indicator"
+            android:visibility="invisible" />
+
+    </LinearLayout>
+
+    <!-- ================= PROFILE ================= -->
+
+    <LinearLayout
+        android:id="@+id/navProfile"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:minHeight="58dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/navProfileIcon"
+            android:layout_width="48dp"
+            android:layout_height="34dp"
+            android:padding="5dp"
+            app:srcCompat="@drawable/ic_nav_profile"
+            app:tint="@color/text_secondary"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/navProfileText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Profile"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/text_secondary" />
+
+        <View
+            android:id="@+id/navProfileIndicator"
+            android:layout_width="16dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="5dp"
+            android:background="@drawable/bg_nav_indicator"
+            android:visibility="invisible" />
+
+    </LinearLayout>
+
+</LinearLayout>

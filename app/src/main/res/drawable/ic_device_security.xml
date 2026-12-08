@@ -1,0 +1,90 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Outer security rings -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#3022D3EE"
+        android:strokeWidth="1"
+        android:pathData="M100,8 A92,92 0,1 1,100 192 A92,92 0,1 1,100 8" />
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#4022D3EE"
+        android:strokeWidth="1"
+        android:pathData="M100,25 A75,75 0,1 1,100 175 A75,75 0,1 1,100 25" />
+
+    <!-- Animated-style orbital arcs -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M8,100 A92,92 0,0 1,100 8 M192,100 A92,92 0,0 1,100 192" />
+
+    <!-- Mobile device body -->
+
+    <path
+        android:fillColor="#142D3C"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="2"
+        android:pathData="M74,29 H126 Q138,29 138,41 V159 Q138,171 126,171 H74 Q62,171 62,159 V41 Q62,29 74,29 Z" />
+
+    <!-- Device display -->
+
+    <path
+        android:fillColor="#0D1722"
+        android:strokeColor="#5022D3EE"
+        android:strokeWidth="1"
+        android:pathData="M76,42 H124 Q130,42 130,48 V152 Q130,158 124,158 H76 Q70,158 70,152 V48 Q70,42 76,42 Z" />
+
+    <!-- Speaker and navigation line -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M91,35 H109 M90,164 H110" />
+
+    <!-- Security shield -->
+
+    <path
+        android:fillColor="#2022D3EE"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="2"
+        android:pathData="M100,67 L121,76 V99 C121,113 110,124 100,129 C90,124 79,113 79,99 V76 Z" />
+
+    <!-- Scan brackets -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#A78BFA"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M47,58 H35 V70 M153,58 H165 V70 M35,130 V142 H47 M165,130 V142 H153" />
+
+    <!-- Scanning laser -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#8022D3EE"
+        android:strokeWidth="1.5"
+        android:pathData="M27,100 H173" />
+
+    <!-- Orbital particles -->
+
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M100,4 A4,4 0,1 1,100 12 A4,4 0,1 1,100 4" />
+
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M175,96 A4,4 0,1 1,175 104 A4,4 0,1 1,175 96" />
+
+</vector>

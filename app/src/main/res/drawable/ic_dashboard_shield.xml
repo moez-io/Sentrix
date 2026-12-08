@@ -1,0 +1,104 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="280dp"
+    android:height="280dp"
+    android:viewportWidth="280"
+    android:viewportHeight="280">
+
+    <!-- Outer ambient glow -->
+    <path
+        android:fillColor="#0822D3EE"
+        android:strokeColor="#1022D3EE"
+        android:strokeWidth="18"
+        android:pathData="M140,46 L204,73 L204,130 C204,176 173,208 140,224 C107,208 76,176 76,130 L76,73 Z" />
+
+    <!-- Shield glow outline -->
+    <path
+        android:fillColor="#1022D3EE"
+        android:strokeColor="#3022D3EE"
+        android:strokeWidth="7"
+        android:pathData="M140,46 L204,73 L204,130 C204,176 173,208 140,224 C107,208 76,176 76,130 L76,73 Z" />
+
+    <!-- Main metallic shield -->
+    <path
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="2.8"
+        android:pathData="M140,46 L204,73 L204,130 C204,176 173,208 140,224 C107,208 76,176 76,130 L76,73 Z">
+
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="76"
+                android:startY="46"
+                android:endX="204"
+                android:endY="224"
+                android:startColor="#24576C"
+                android:centerColor="#112B3B"
+                android:endColor="#0B1522" />
+        </aapt:attr>
+
+    </path>
+
+    <!-- Inner shield border -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#6622D3EE"
+        android:strokeWidth="1"
+        android:pathData="M140,58 L192,80 L192,130 C192,168 166,196 140,210 C114,196 88,168 88,130 L88,80 Z" />
+
+    <!-- Metallic shadow -->
+    <path
+        android:fillColor="#22090D14"
+        android:pathData="M140,47 L203,74 L203,130 C203,175 173,207 140,223 Z" />
+
+    <!-- Upper edge highlight -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#B2F5FF"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M78,74 L140,48 L177,64" />
+
+    <!-- Sentrix emblem glow -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#2022D3EE"
+        android:strokeWidth="18"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round"
+        android:pathData="M166,94 L130,94 L114,112 L130,130 L151,130 L168,149 L151,167 L114,167" />
+
+    <!-- Main Sentrix emblem -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="8"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round"
+        android:pathData="M166,94 L130,94 L114,112 L130,130 L151,130 L168,149 L151,167 L114,167" />
+
+    <!-- Violet accent points -->
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M166,89 A5,5 0,1 1,166 99 A5,5 0,1 1,166 89" />
+
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M114,162 A5,5 0,1 1,114 172 A5,5 0,1 1,114 162" />
+
+    <!-- Circuit details -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#6622D3EE"
+        android:strokeWidth="1"
+        android:pathData="M76,98 L43,98 L28,83 L12,83 M204,161 L237,161 L252,176 L268,176" />
+
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M12,80 A3,3 0,1 1,12 86 A3,3 0,1 1,12 80" />
+
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M268,173 A3,3 0,1 1,268 179 A3,3 0,1 1,268 173" />
+
+</vector>

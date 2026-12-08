@@ -1,0 +1,51 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Outer Shield -->
+    <path
+        android:fillColor="#10232D"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="2.5"
+        android:pathData="M60,6 L108,25 L108,57
+            C108,84 86,105 60,115
+            C34,105 12,84 12,57
+            L12,25 Z" />
+
+    <!-- Inner Shield -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#344F60"
+        android:strokeWidth="1"
+        android:pathData="M60,17 L96,32 L96,57
+            C96,77 80,94 60,102
+            C40,94 24,77 24,57
+            L24,32 Z" />
+
+    <!-- Sentrix Symbol -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M80,37 L51,37 L39,49
+            L51,60 L69,60 L81,72
+            L69,84 L39,84" />
+
+    <!-- Quantum Accent -->
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M84,37
+            A4,4 0,1 1,76,37
+            A4,4 0,1 1,84,37 Z" />
+
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M43,84
+            A4,4 0,1 1,35,84
+            A4,4 0,1 1,43,84 Z" />
+
+</vector>

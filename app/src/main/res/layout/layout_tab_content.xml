@@ -1,0 +1,264 @@
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/sectionScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    android:paddingBottom="16dp"
+    android:clipToPadding="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="12dp">
+
+        <!-- HEADER -->
+
+        <TextView
+            style="@style/SentrixLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SENTRIX / DEFENSE" />
+
+        <TextView
+            android:id="@+id/sectionTitle"
+            style="@style/SentrixDisplay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Security Tools" />
+
+        <TextView
+            android:id="@+id/sectionSubtitle"
+            style="@style/SentrixBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            tools:text="Explore your digital defense toolkit." />
+
+        <!-- SEARCH BAR -->
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/toolSearch"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_search"
+            app:drawableStartCompat="@drawable/ic_search"
+            app:drawableTint="@color/text_secondary"
+            android:drawablePadding="12dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:hint="Search security tools"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:textSize="14sp"
+            android:inputType="text"
+            android:imeOptions="actionDone"
+            android:singleLine="true" />
+
+        <!-- SECURITY TOOLS -->
+
+        <LinearLayout
+            android:id="@+id/toolList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <!-- Device Security -->
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/toolDevice"
+                style="@style/SentrixSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:background="@drawable/bg_card"
+                app:drawableStartCompat="@drawable/ic_scan"
+                app:drawableEndCompat="@drawable/ic_arrow_right"
+                app:drawableTint="@color/primary"
+                android:drawablePadding="12dp"
+                android:gravity="center_vertical"
+                android:padding="12dp"
+                android:textSize="14sp"
+                android:text="Device Security Scan"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- Message Scanner -->
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/toolMessage"
+                style="@style/SentrixSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card"
+                app:drawableStartCompat="@drawable/ic_message_scan"
+                app:drawableEndCompat="@drawable/ic_arrow_right"
+                app:drawableTint="@color/primary"
+                android:drawablePadding="12dp"
+                android:gravity="center_vertical"
+                android:padding="12dp"
+                android:textSize="14sp"
+                android:text="Message and Scam Scanner"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- Link Scanner -->
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/toolLink"
+                style="@style/SentrixSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card"
+                app:drawableStartCompat="@drawable/ic_link_scan"
+                app:drawableEndCompat="@drawable/ic_arrow_right"
+                app:drawableTint="@color/primary"
+                android:drawablePadding="12dp"
+                android:gravity="center_vertical"
+                android:padding="12dp"
+                android:textSize="14sp"
+                android:text="Link and Phishing Scanner"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- APK Scanner -->
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/toolApk"
+                style="@style/SentrixSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card"
+                app:drawableStartCompat="@drawable/ic_apk_scan"
+                app:drawableEndCompat="@drawable/ic_arrow_right"
+                app:drawableTint="@color/primary"
+                android:drawablePadding="12dp"
+                android:gravity="center_vertical"
+                android:padding="12dp"
+                android:textSize="14sp"
+                android:text="APK Security Analysis"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- Encryption and Vault -->
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/toolEncryption"
+                style="@style/SentrixSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card"
+                app:drawableStartCompat="@drawable/ic_encrypt"
+                app:drawableEndCompat="@drawable/ic_arrow_right"
+                app:drawableTint="@color/primary"
+                android:drawablePadding="12dp"
+                android:gravity="center_vertical"
+                android:padding="12dp"
+                android:textSize="14sp"
+                android:text="File Encryption and Vault"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- Live Shield Protection -->
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/toolProtection"
+                style="@style/SentrixSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card"
+                app:drawableStartCompat="@drawable/ic_live_shield"
+                app:drawableEndCompat="@drawable/ic_arrow_right"
+                app:drawableTint="@color/primary"
+                android:drawablePadding="12dp"
+                android:gravity="center_vertical"
+                android:padding="12dp"
+                android:textSize="14sp"
+                android:text="Live Shield Protection"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </LinearLayout>
+
+        <!-- NO SEARCH RESULTS -->
+
+        <TextView
+            android:id="@+id/noResults"
+            style="@style/SentrixBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:text="No matching security tools."
+            android:visibility="gone" />
+
+        <!-- ACTIVITY, MISSIONS AND PROFILE -->
+
+        <LinearLayout
+            android:id="@+id/sectionPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_hero_card"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="24dp"
+            android:visibility="gone">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/sectionIcon"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@drawable/bg_icon_container"
+                android:padding="18dp"
+                app:srcCompat="@drawable/ic_nav_activity"
+                app:tint="@color/primary"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/sectionPanelTitle"
+                style="@style/SentrixHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/sectionPanelDescription"
+                style="@style/SentrixBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center" />
+
+        </LinearLayout>
+
+        <!-- BOTTOM SPACING -->
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="12dp" />
+
+    </LinearLayout>
+
+</ScrollView>

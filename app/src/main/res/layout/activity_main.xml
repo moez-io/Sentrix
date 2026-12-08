@@ -1,0 +1,392 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_screen">
+
+    <!-- ================= SCROLLABLE DASHBOARD ================= -->
+
+    <ScrollView
+        android:id="@+id/homeScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:paddingBottom="16dp"
+        android:clipToPadding="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="12dp">
+
+            <!-- ================= HEADER ================= -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:src="@drawable/ic_sentrix_logo"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:text="SENTRIX"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.18"
+                    android:textColor="@color/text_primary" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/notificationButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:padding="12dp"
+                    android:background="@drawable/bg_icon_container"
+                    app:srcCompat="@drawable/ic_notification"
+                    app:tint="@color/text_secondary"
+                    android:contentDescription="Notifications" />
+
+            </LinearLayout>
+
+            <!-- ================= WELCOME SECTION ================= -->
+
+            <TextView
+                style="@style/SentrixLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="YOUR DIGITAL SECURITY" />
+
+            <TextView
+                style="@style/SentrixDisplay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Stay in control." />
+
+            <TextView
+                style="@style/SentrixBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="A safer digital world starts here." />
+
+            <!-- ================= GLOBAL SEARCH ================= -->
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/searchButton"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_search"
+                app:drawableStartCompat="@drawable/ic_search"
+                app:drawableTint="@color/text_secondary"
+                android:drawablePadding="12dp"
+                android:gravity="center_vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="Search anything in Sentrix"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- ================= SECURITY HERO CARD ================= -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:background="@drawable/bg_hero_card"
+                android:padding="14dp">
+
+                <!-- Cinematic Shield and Orbital Radar -->
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="164dp">
+
+                    <ImageView
+                        android:id="@+id/dashboardOrbit"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_dashboard_orbit"
+                        android:importantForAccessibility="no" />
+
+                    <ImageView
+                        android:id="@+id/dashboardShield"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_dashboard_shield"
+                        android:importantForAccessibility="no" />
+
+                </FrameLayout>
+
+                <!-- Security Status -->
+
+                <TextView
+                    style="@style/SentrixLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="SYSTEM STANDBY" />
+
+                <TextView
+                    style="@style/SentrixHeading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="Ready to defend" />
+
+                <TextView
+                    android:id="@+id/securityStatus"
+                    style="@style/SentrixBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:gravity="center"
+                    android:text="Your device assessment is pending." />
+
+                <!-- Security Scan Button -->
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/startScanButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_primary_button"
+                    app:drawableStartCompat="@drawable/ic_scan"
+                    app:drawableEndCompat="@drawable/ic_arrow_right"
+                    app:drawableTint="@color/background"
+                    android:drawablePadding="8dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:gravity="center"
+                    android:text="Start security scan"
+                    android:textColor="@color/background"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+            </LinearLayout>
+
+            <!-- ================= QUICK ACTIONS ================= -->
+
+            <TextView
+                style="@style/SentrixTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Quick actions" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
+                android:baselineAligned="false">
+
+                <!-- Message Scanner -->
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/messageScanButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="76dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:background="@drawable/bg_card"
+                    app:drawableTopCompat="@drawable/ic_message_scan"
+                    app:drawableTint="@color/primary"
+                    android:drawablePadding="6dp"
+                    android:gravity="center"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:text="Message"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <!-- Link Scanner -->
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/linkScanButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="76dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:background="@drawable/bg_card"
+                    app:drawableTopCompat="@drawable/ic_link_scan"
+                    app:drawableTint="@color/primary"
+                    android:drawablePadding="6dp"
+                    android:gravity="center"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:text="Link"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <!-- APK Scanner -->
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/apkScanButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="76dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:background="@drawable/bg_card"
+                    app:drawableTopCompat="@drawable/ic_apk_scan"
+                    app:drawableTint="@color/primary"
+                    android:drawablePadding="6dp"
+                    android:gravity="center"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:text="APK"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <!-- File Encryption -->
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/encryptButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="76dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/bg_card"
+                    app:drawableTopCompat="@drawable/ic_encrypt"
+                    app:drawableTint="@color/primary"
+                    android:drawablePadding="6dp"
+                    android:gravity="center"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:text="Encrypt"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+            </LinearLayout>
+
+            <!-- ================= LIVE PROTECTION ================= -->
+
+            <TextView
+                style="@style/SentrixTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Live protection" />
+
+            <LinearLayout
+                android:id="@+id/liveProtectionButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="78dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="14dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_sentrix_logo"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SentrixSubtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Live Shield" />
+
+                    <TextView
+                        style="@style/SentrixCaption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Protection not configured" />
+
+                </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="8dp"
+                    app:srcCompat="@drawable/ic_arrow_right"
+                    app:tint="@color/text_secondary"
+                    android:importantForAccessibility="no" />
+
+            </LinearLayout>
+
+            <!-- Bottom Breathing Space -->
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="12dp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- ================= FIXED BOTTOM NAVIGATION ================= -->
+
+    <FrameLayout
+        android:id="@+id/navigationContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/background">
+
+        <include
+            layout="@layout/layout_bottom_navigation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </FrameLayout>
+
+</LinearLayout>
