@@ -1,0 +1,66 @@
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Shield background -->
+
+    <path
+        android:fillColor="#102B3D"
+        android:pathData="M54,24 L79,36 L79,54
+        C79,68 66,78 54,84
+        C42,78 29,68 29,54
+        L29,36 Z" />
+
+    <!-- Main shield outline -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M54,24 L79,36 L79,54
+        C79,68 66,78 54,84
+        C42,78 29,68 29,54
+        L29,36 Z" />
+
+    <!-- Inner violet outline -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#A78BFA"
+        android:strokeAlpha="0.55"
+        android:strokeWidth="0.8"
+        android:pathData="M54,29 L74,39 L74,54
+        C74,65 64,74 54,79
+        C44,74 34,65 34,54
+        L34,39 Z" />
+
+    <!-- Futuristic Sentrix S -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="5"
+        android:strokeLineJoin="bevel"
+        android:pathData="M65,40 L48,40
+        L40,48 L48,55 L61,55
+        L69,63 L61,71 L43,71" />
+
+    <!-- Quantum violet circuit nodes -->
+
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M68,37.7
+        A2.3,2.3 0,1 1,68,42.3
+        A2.3,2.3 0,1 1,68,37.7 Z" />
+
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M40,68.7
+        A2.3,2.3 0,1 1,40,73.3
+        A2.3,2.3 0,1 1,40,68.7 Z" />
+
+</vector>

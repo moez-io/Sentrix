@@ -602,6 +602,9 @@ public class MainActivity extends AppCompatActivity {
 
         hideKeyboard();
 
+        int previousTab = currentTab;
+
+
         currentTab = tab;
 
         updateNavigationState();
@@ -616,7 +619,7 @@ public class MainActivity extends AppCompatActivity {
 
             homeScroll.setVisibility(View.VISIBLE);
 
-            animateScreen(homeScroll);
+            ScreenMotion.play(homeScroll, previousTab, tab);
 
             DashboardEntrance.play(homeScroll);
 
@@ -732,7 +735,7 @@ public class MainActivity extends AppCompatActivity {
 
         sectionScroll.scrollTo(0, 0);
 
-        animateScreen(sectionScroll);
+        ScreenMotion.play(sectionScroll, previousTab, tab);
     }
 
     // =====================================
@@ -848,7 +851,10 @@ public class MainActivity extends AppCompatActivity {
 
                     performTouchFeedback(view);
 
-                    openTools("Device Security");
+                    startActivity(new android.content.Intent(
+                            MainActivity.this,
+                            DeviceScanActivity.class
+                    ));
                 });
 
         findViewById(R.id.messageScanButton)
@@ -857,7 +863,10 @@ public class MainActivity extends AppCompatActivity {
 
                     performTouchFeedback(view);
 
-                    openTools("Message");
+                    startActivity(new android.content.Intent(
+                            MainActivity.this,
+                            MessageScanActivity.class
+                    ));
                 });
 
         findViewById(R.id.linkScanButton)
@@ -866,7 +875,10 @@ public class MainActivity extends AppCompatActivity {
 
                     performTouchFeedback(view);
 
-                    openTools("Link");
+                    startActivity(new android.content.Intent(
+                            MainActivity.this,
+                            LinkScanActivity.class
+                    ));
                 });
 
         findViewById(R.id.apkScanButton)
@@ -875,7 +887,10 @@ public class MainActivity extends AppCompatActivity {
 
                     performTouchFeedback(view);
 
-                    openTools("APK");
+                    startActivity(new android.content.Intent(
+                            MainActivity.this,
+                            ApkScanActivity.class
+                    ));
                 });
 
         findViewById(R.id.encryptButton)
@@ -884,7 +899,10 @@ public class MainActivity extends AppCompatActivity {
 
                     performTouchFeedback(view);
 
-                    openTools("Encryption");
+                    startActivity(new android.content.Intent(
+                            MainActivity.this,
+                            VaultActivity.class
+                    ));
                 });
 
         findViewById(R.id.liveProtectionButton)
@@ -971,12 +989,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
+
     private void filterTools(String query) {
 
         String searchText = query
-
                 .trim()
-
                 .toLowerCase(Locale.ROOT);
 
         int matches = 0;
@@ -984,15 +1001,11 @@ public class MainActivity extends AppCompatActivity {
         for (TextView tool : toolItems) {
 
             String name = tool.getText()
-
                     .toString()
-
                     .toLowerCase(Locale.ROOT);
 
             boolean visible =
                     name.contains(searchText);
-
-            // Animated search results
 
             SearchMotion.setResultVisible(
                     tool,
@@ -1005,39 +1018,149 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
-        // Animated empty search message
+        // Device and App Security category
+
+        View categoryDevice =
+                sectionScroll.findViewById(
+                        R.id.categoryDevice
+                );
+
+        boolean deviceVisible =
+                isToolVisible(R.id.toolDevice)
+                        || isToolVisible(R.id.toolApk);
+
+        categoryDevice.setVisibility(
+                deviceVisible
+                        ? View.VISIBLE
+                        : View.GONE
+        );
+
+        // Scam and Phishing Defense category
+
+        View categoryThreat =
+                sectionScroll.findViewById(
+                        R.id.categoryThreat
+                );
+
+        boolean threatVisible =
+                isToolVisible(R.id.toolMessage)
+                        || isToolVisible(R.id.toolLink);
+
+        categoryThreat.setVisibility(
+                threatVisible
+                        ? View.VISIBLE
+                        : View.GONE
+        );
+
+        // Privacy and Protection category
+
+        View categoryPrivacy =
+                sectionScroll.findViewById(
+                        R.id.categoryPrivacy
+                );
+
+        boolean privacyVisible =
+                isToolVisible(R.id.toolEncryption)
+                        || isToolVisible(R.id.toolProtection);
+
+        categoryPrivacy.setVisibility(
+                privacyVisible
+                        ? View.VISIBLE
+                        : View.GONE
+        );
+
+        // Empty search results
 
         SearchMotion.setResultVisible(
-
                 noResults,
-
                 currentTab == TOOLS && matches == 0
         );
     }
+
+    private boolean isToolVisible(int id) {
+
+        View tool = sectionScroll.findViewById(id);
+
+        return tool != null
+                && tool.getVisibility() == View.VISIBLE;
+    }
+
+
+    // Animated empty search message
+
+
 
 
     // =====================================
     // SECURITY TOOL INFORMATION
     // =====================================
 
+
+
     private void showToolInformation(String toolName) {
 
-        hideKeyboard();
+        switch (toolName) {
 
-        new AlertDialog.Builder(this)
+            case "Device Security Scan":
 
-                .setTitle(toolName)
+                startActivity(new android.content.Intent(
+                        MainActivity.this,
+                        DeviceScanActivity.class
+                ));
 
-                .setMessage(
+                break;
 
-                        "This security module is not connected yet. "
-                                + "No security assessment has been performed."
-                )
+            case "Message and Scam Scanner":
 
-                .setPositiveButton("Close", null)
+                startActivity(new android.content.Intent(
+                        MainActivity.this,
+                        MessageScanActivity.class
+                ));
 
-                .show();
+                break;
+
+            case "Link and Phishing Scanner":
+
+                startActivity(new android.content.Intent(
+                        MainActivity.this,
+                        LinkScanActivity.class
+                ));
+
+                break;
+
+            case "APK Security Analysis":
+
+                startActivity(new android.content.Intent(
+                        MainActivity.this,
+                        ApkScanActivity.class
+                ));
+
+                break;
+
+            case "File Encryption and Vault":
+
+                startActivity(new android.content.Intent(
+                        MainActivity.this,
+                        VaultActivity.class
+                ));
+
+                break;
+
+            default:
+
+                new androidx.appcompat.app.AlertDialog.Builder(this)
+                        .setTitle(toolName)
+                        .setMessage("This security module is currently under development.")
+                        .setPositiveButton("OK", null)
+                        .show();
+
+                break;
+        }
     }
+
+
+
+
 
     // =====================================
     // DASHBOARD ANIMATIONS

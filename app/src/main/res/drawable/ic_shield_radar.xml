@@ -1,0 +1,99 @@
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Outer radar ring -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeAlpha="0.25"
+        android:strokeWidth="1.5"
+        android:pathData="M100,12
+        A88,88 0,1 1,100,188
+        A88,88 0,1 1,100,12 Z" />
+
+    <!-- Second radar ring -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeAlpha="0.20"
+        android:strokeWidth="1"
+        android:pathData="M100,32
+        A68,68 0,1 1,100,168
+        A68,68 0,1 1,100,32 Z" />
+
+    <!-- Third radar ring -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeAlpha="0.20"
+        android:strokeWidth="1"
+        android:pathData="M100,52
+        A48,48 0,1 1,100,148
+        A48,48 0,1 1,100,52 Z" />
+
+    <!-- Inner radar ring -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeAlpha="0.15"
+        android:strokeWidth="1"
+        android:pathData="M100,72
+        A28,28 0,1 1,100,128
+        A28,28 0,1 1,100,72 Z" />
+
+    <!-- Radar grid -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeAlpha="0.12"
+        android:strokeWidth="1"
+        android:pathData="
+        M12,100 H188
+        M100,12 V188
+        M38,38 L162,162
+        M38,162 L162,38" />
+
+    <!-- Outer radar markers -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeAlpha="0.6"
+        android:strokeWidth="2"
+        android:pathData="
+        M100,8 V17
+        M100,183 V192
+        M8,100 H17
+        M183,100 H192" />
+
+    <!-- Radar points -->
+
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M155,44
+        A4,4 0,1 1,155,52
+        A4,4 0,1 1,155,44 Z" />
+
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M36,120
+        A3,3 0,1 1,36,126
+        A3,3 0,1 1,36,120 Z" />
+
+    <path
+        android:fillColor="#22D3EE"
+        android:fillAlpha="0.6"
+        android:pathData="M142,151
+        A2,2 0,1 1,142,155
+        A2,2 0,1 1,142,151 Z" />
+
+</vector>

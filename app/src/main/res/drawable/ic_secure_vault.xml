@@ -1,0 +1,101 @@
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+
+    <!-- Outer security ring -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#263548"
+        android:strokeWidth="1.5"
+        android:pathData="M80,6
+        A74,74 0,1 1,80,154
+        A74,74 0,1 1,80,6 Z" />
+
+    <!-- Vault outer body -->
+
+    <path
+        android:fillColor="#131C29"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="2"
+        android:pathData="M49,27
+        H111 Q133,27 133,49
+        V111 Q133,133 111,133
+        H49 Q27,133 27,111
+        V49 Q27,27 49,27 Z" />
+
+    <!-- Vault inner door -->
+
+    <path
+        android:fillColor="#090D14"
+        android:strokeColor="#263548"
+        android:strokeWidth="2"
+        android:pathData="M53,37
+        H107 Q123,37 123,53
+        V107 Q123,123 107,123
+        H53 Q37,123 37,107
+        V53 Q37,37 53,37 Z" />
+
+    <!-- Outer rotating lock -->
+
+    <path
+        android:fillColor="#172536"
+        android:strokeColor="#A78BFA"
+        android:strokeWidth="2"
+        android:pathData="M80,51
+        A29,29 0,1 1,80,109
+        A29,29 0,1 1,80,51 Z" />
+
+    <!-- Inner locking wheel -->
+
+    <path
+        android:fillColor="#090D14"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="3"
+        android:pathData="M80,63
+        A17,17 0,1 1,80,97
+        A17,17 0,1 1,80,63 Z" />
+
+    <!-- Lock handles -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="
+        M80,53 L80,63
+        M103.4,66.5 L94.7,71.5
+        M103.4,93.5 L94.7,88.5
+        M80,107 L80,97
+        M56.6,93.5 L65.3,88.5
+        M56.6,66.5 L65.3,71.5" />
+
+    <!-- Center lock -->
+
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M80,74
+        A6,6 0,1 1,80,86
+        A6,6 0,1 1,80,74 Z" />
+
+    <!-- Vault door hinges -->
+
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="
+        M119,49 H128 V61 H119 Z
+        M119,99 H128 V111 H119 Z" />
+
+    <!-- Security status light -->
+
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M48,44
+        A3,3 0,1 1,48,50
+        A3,3 0,1 1,48,44 Z" />
+
+</vector>

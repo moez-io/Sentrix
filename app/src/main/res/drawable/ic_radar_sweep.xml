@@ -1,0 +1,37 @@
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Radar sweep glow -->
+
+    <path
+        android:fillColor="#22D3EE"
+        android:fillAlpha="0.05"
+        android:pathData="M100,100 L100,12
+        A88,88 0,0 1,184,74 Z" />
+
+    <path
+        android:fillColor="#22D3EE"
+        android:fillAlpha="0.08"
+        android:pathData="M100,100 L100,12
+        A88,88 0,0 1,162,38 Z" />
+
+    <path
+        android:fillColor="#22D3EE"
+        android:fillAlpha="0.13"
+        android:pathData="M100,100 L100,12
+        A88,88 0,0 1,132,18 Z" />
+
+    <!-- Leading radar line -->
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeAlpha="0.8"
+        android:strokeWidth="2"
+        android:pathData="M100,100 L100,12" />
+
+</vector>

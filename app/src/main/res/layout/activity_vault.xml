@@ -1,0 +1,387 @@
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/vaultRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:focusableInTouchMode="true">
+
+        <!-- SCREEN HEADER -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/vaultBackButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_icon_container"
+                android:padding="12dp"
+                android:rotation="180"
+                app:srcCompat="@drawable/ic_arrow_right"
+                app:tint="@color/text_primary"
+                android:contentDescription="Go back"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                style="@style/SentrixTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:text="Secure Vault"
+                android:textSize="18sp" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                app:srcCompat="@drawable/ic_encrypt"
+                app:tint="@color/primary"
+                android:importantForAccessibility="no" />
+
+        </LinearLayout>
+
+        <!-- SECURITY LABEL -->
+
+        <TextView
+            style="@style/SentrixLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="SENTRIX / DATA PROTECTION" />
+
+        <!-- VAULT HERO CARD -->
+
+        <LinearLayout
+            android:id="@+id/vaultHeroCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_hero_card"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="16dp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/vaultGraphic"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                app:srcCompat="@drawable/ic_secure_vault"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                style="@style/SentrixHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="Your private space."
+                android:textSize="24sp" />
+
+            <TextView
+                style="@style/SentrixBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:text="Protect your personal files with encrypted storage."
+                android:textSize="13sp" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/vaultEncryptionStatus"
+                style="@style/SentrixLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="AES-256-GCM"
+                android:textColor="@color/primary"
+                android:drawablePadding="6dp"
+                app:drawableStartCompat="@drawable/ic_live_shield"
+                app:drawableTint="@color/primary" />
+
+        </LinearLayout>
+
+        <!-- VAULT STATISTICS -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
+
+            <!-- PROTECTED FILE COUNT -->
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="14dp">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    app:srcCompat="@drawable/ic_encrypt"
+                    app:tint="@color/primary"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/vaultFileCount"
+                    style="@style/SentrixHeading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textColor="@color/primary"
+                    android:textSize="26sp" />
+
+                <TextView
+                    style="@style/SentrixCaption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:text="Protected files" />
+
+            </LinearLayout>
+
+            <!-- STORAGE USAGE -->
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="14dp">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    app:srcCompat="@drawable/ic_apk_scan"
+                    app:tint="@color/secondary"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/vaultStorageValue"
+                    style="@style/SentrixHeading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="0 B"
+                    android:textColor="@color/secondary"
+                    android:textSize="26sp" />
+
+                <TextView
+                    style="@style/SentrixCaption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:text="Vault storage" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- ENCRYPT FILE BUTTON -->
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/vaultEncryptButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_primary_button"
+            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:drawablePadding="8dp"
+            app:drawableStartCompat="@drawable/ic_encrypt"
+            app:drawableEndCompat="@drawable/ic_arrow_right"
+            app:drawableTint="@color/background"
+            android:text="Encrypt new file"
+            android:textColor="@color/background"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            style="@style/SentrixCaption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="Photos, PDFs and documents up to 10 MiB." />
+
+        <!-- ENCRYPTION PROGRESS -->
+
+        <LinearLayout
+            android:id="@+id/vaultProgressPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="14dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/vaultProgressStatus"
+                style="@style/SentrixSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Encrypting file..."
+                android:textSize="14sp" />
+
+            <ProgressBar
+                android:id="@+id/vaultProgressBar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="12dp"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/primary" />
+
+        </LinearLayout>
+
+        <!-- PROTECTED FILES HEADER -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                style="@style/SentrixTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Protected files"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/vaultRefreshButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:minWidth="64dp"
+                android:gravity="center"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:background="?attr/selectableItemBackground"
+                android:text="Refresh"
+                android:textColor="@color/primary"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </LinearLayout>
+
+        <!-- EMPTY VAULT STATE -->
+
+        <LinearLayout
+            android:id="@+id/vaultEmptyState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="18dp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                app:srcCompat="@drawable/ic_encrypt"
+                app:tint="@color/text_muted"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                style="@style/SentrixSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="Your vault is empty"
+                android:textSize="15sp" />
+
+            <TextView
+                style="@style/SentrixCaption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:text="Add your first encrypted file." />
+
+        </LinearLayout>
+
+        <!-- DYNAMIC ENCRYPTED FILE LIST -->
+
+        <LinearLayout
+            android:id="@+id/vaultFileList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical"
+            android:visibility="gone" />
+
+        <!-- PRIVACY INFORMATION -->
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/SentrixCaption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:padding="8dp"
+            android:drawablePadding="8dp"
+            app:drawableStartCompat="@drawable/ic_live_shield"
+            app:drawableTint="@color/success"
+            android:text="Private, on-device storage." />
+
+        <!-- IMPORTANT STORAGE WARNING -->
+
+        <TextView
+            style="@style/SentrixCaption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:textColor="@color/text_muted"
+            android:text="Keep a backup of important originals. Clearing app data may permanently remove vault files and encryption keys." />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="8dp" />
+
+    </LinearLayout>
+
+</ScrollView>

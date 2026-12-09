@@ -1,0 +1,471 @@
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/linkScanRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    android:clipToPadding="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:focusableInTouchMode="true">
+
+        <!-- ================================= -->
+        <!-- SCREEN HEADER -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/linkBackButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_icon_container"
+                android:padding="12dp"
+                android:rotation="180"
+                app:srcCompat="@drawable/ic_arrow_right"
+                app:tint="@color/text_primary"
+                android:contentDescription="Go back"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                style="@style/SentrixTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:text="Link Scanner"
+                android:textSize="18sp" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                app:srcCompat="@drawable/ic_link_scan"
+                app:tint="@color/primary"
+                android:importantForAccessibility="no" />
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- INTRODUCTION -->
+        <!-- ================================= -->
+
+        <TextView
+            style="@style/SentrixLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="SENTRIX / PHISHING INTELLIGENCE" />
+
+        <TextView
+            style="@style/SentrixDisplay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Trust no link blindly."
+            android:textSize="27sp" />
+
+        <TextView
+            style="@style/SentrixBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Inspect suspicious URLs before visiting them."
+            android:textSize="13sp" />
+
+        <!-- ================================= -->
+        <!-- URL INPUT CARD -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                style="@style/SentrixSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Website URL"
+                android:textSize="14sp" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/linkInput"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_search"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:hint="Enter or paste URL..."
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:textSize="14sp"
+                android:inputType="textUri"
+                android:imeOptions="actionDone"
+                android:singleLine="true"
+                android:maxLength="4096"
+                android:saveEnabled="false"
+                android:importantForAutofill="no"
+                app:drawableStartCompat="@drawable/ic_link_scan"
+                app:drawableTint="@color/primary"
+                android:drawablePadding="10dp" />
+
+            <!-- CHARACTER COUNTER AND ACTIONS -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="2dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/linkCharacterCount"
+                    style="@style/SentrixCaption"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="0 / 4096" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/linkPasteButton"
+                    android:layout_width="64dp"
+                    android:layout_height="48dp"
+                    android:gravity="center"
+                    android:text="Paste"
+                    android:textColor="@color/primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/linkClearButton"
+                    android:layout_width="64dp"
+                    android:layout_height="48dp"
+                    android:gravity="center"
+                    android:text="Clear"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- ANALYZE LINK BUTTON -->
+        <!-- ================================= -->
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/analyzeLinkButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_primary_button"
+            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            app:drawableStartCompat="@drawable/ic_scan"
+            app:drawableEndCompat="@drawable/ic_arrow_right"
+            app:drawableTint="@color/background"
+            android:drawablePadding="8dp"
+            android:text="Analyze link"
+            android:textColor="@color/background"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- ================================= -->
+        <!-- ANIMATED RISK METER -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:id="@+id/linkResultCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_hero_card"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:padding="14dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="96dp">
+
+                <com.moez.sentrix.RiskMeterView
+                    android:id="@+id/linkRiskProgress"
+                    android:layout_width="200dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/linkRiskScore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginBottom="8dp"
+                    android:text="--"
+                    android:textColor="@color/text_primary"
+                    android:textSize="34sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:includeFontPadding="false" />
+
+            </FrameLayout>
+
+            <TextView
+                style="@style/SentrixLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="RISK SCORE / 100" />
+
+            <TextView
+                android:id="@+id/linkRiskLevel"
+                style="@style/SentrixLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="AWAITING ANALYSIS" />
+
+            <TextView
+                android:id="@+id/linkResultTitle"
+                style="@style/SentrixHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="Ready to inspect"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/linkResultDescription"
+                style="@style/SentrixBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="No link analyzed yet."
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- URL INTELLIGENCE -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:id="@+id/linkDetailsCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                style="@style/SentrixSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="URL intelligence"
+                android:textSize="16sp" />
+
+            <!-- CONNECTION PROTOCOL -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="44dp"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    app:srcCompat="@drawable/ic_encrypt"
+                    app:tint="@color/primary"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    style="@style/SentrixBody"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:text="Protocol" />
+
+                <TextView
+                    android:id="@+id/linkProtocolValue"
+                    style="@style/SentrixCaption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxWidth="130dp"
+                    android:gravity="end"
+                    android:text="Pending" />
+
+            </LinearLayout>
+
+            <!-- DIVIDER -->
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/divider" />
+
+            <!-- DESTINATION DOMAIN -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    app:srcCompat="@drawable/ic_link_scan"
+                    app:tint="@color/primary"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:orientation="vertical"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp">
+
+                    <TextView
+                        style="@style/SentrixBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Destination domain" />
+
+                    <TextView
+                        android:id="@+id/linkDomainValue"
+                        style="@style/SentrixCaption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Pending"
+                        android:textIsSelectable="true"
+                        android:autoLink="none" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- DETECTED RISK INDICATORS -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:id="@+id/linkIndicatorsSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/SentrixTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Detected risk indicators"
+                android:textSize="18sp" />
+
+            <LinearLayout
+                android:id="@+id/linkIndicatorsList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- SECURITY RECOMMENDATION -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:id="@+id/linkRecommendationCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="14dp"
+            android:visibility="gone">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/SentrixSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:drawableStartCompat="@drawable/ic_live_shield"
+                app:drawableTint="@color/primary"
+                android:drawablePadding="10dp"
+                android:gravity="center_vertical"
+                android:text="Security recommendation" />
+
+            <TextView
+                android:id="@+id/linkRecommendationText"
+                style="@style/SentrixBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="3dp" />
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- PRIVACY NOTICE -->
+        <!-- ================================= -->
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/SentrixCaption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            app:drawableStartCompat="@drawable/ic_live_shield"
+            app:drawableTint="@color/success"
+            android:drawablePadding="8dp"
+            android:padding="6dp"
+            android:text="Analysis without opening the URL." />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="8dp" />
+
+    </LinearLayout>
+
+</ScrollView>

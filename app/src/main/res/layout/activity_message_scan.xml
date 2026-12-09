@@ -1,0 +1,376 @@
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/messageScanRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    android:clipToPadding="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:focusableInTouchMode="true">
+
+        <!-- ================================= -->
+        <!-- SCREEN HEADER -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/messageBackButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_icon_container"
+                android:padding="12dp"
+                android:rotation="180"
+                app:srcCompat="@drawable/ic_arrow_right"
+                app:tint="@color/text_primary"
+                android:contentDescription="Go back"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                style="@style/SentrixTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:text="Message Scanner"
+                android:textSize="18sp" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                app:srcCompat="@drawable/ic_message_scan"
+                app:tint="@color/primary"
+                android:importantForAccessibility="no" />
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- INTRODUCTION -->
+        <!-- ================================= -->
+
+        <TextView
+            style="@style/SentrixLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="SENTRIX / SCAM INTELLIGENCE" />
+
+        <TextView
+            style="@style/SentrixDisplay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Think before you trust."
+            android:textSize="27sp" />
+
+        <TextView
+            style="@style/SentrixBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Detect suspicious message patterns."
+            android:textSize="13sp" />
+
+        <!-- ================================= -->
+        <!-- MESSAGE INPUT CARD -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                style="@style/SentrixSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Message content"
+                android:textSize="14sp" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/messageInput"
+                android:layout_width="match_parent"
+                android:layout_height="96dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_search"
+                android:gravity="top|start"
+                android:padding="12dp"
+                android:hint="Paste or type a suspicious message..."
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:textSize="14sp"
+                android:inputType="textMultiLine|textCapSentences"
+                android:scrollbars="vertical"
+                android:maxLength="10000"
+                android:saveEnabled="false" />
+
+            <!-- CHARACTER COUNTER AND ACTIONS -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="2dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/messageCharacterCount"
+                    style="@style/SentrixCaption"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="0 / 10000" />
+
+                <!-- PASTE BUTTON -->
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/messagePasteButton"
+                    android:layout_width="64dp"
+                    android:layout_height="48dp"
+                    android:gravity="center"
+                    android:text="Paste"
+                    android:textColor="@color/primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <!-- CLEAR BUTTON -->
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/messageClearButton"
+                    android:layout_width="64dp"
+                    android:layout_height="48dp"
+                    android:gravity="center"
+                    android:text="Clear"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- ANALYZE MESSAGE BUTTON -->
+        <!-- ================================= -->
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/analyzeMessageButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_primary_button"
+            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            app:drawableStartCompat="@drawable/ic_scan"
+            app:drawableEndCompat="@drawable/ic_arrow_right"
+            app:drawableTint="@color/background"
+            android:drawablePadding="8dp"
+            android:text="Analyze message"
+            android:textColor="@color/background"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- ================================= -->
+        <!-- ANIMATED RISK RESULT CARD -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:id="@+id/messageResultCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_hero_card"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:padding="14dp">
+
+            <!-- CUSTOM SEMICIRCULAR RISK METER -->
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="96dp">
+
+                <com.moez.sentrix.RiskMeterView
+                    android:id="@+id/messageRiskProgress"
+                    android:layout_width="200dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no" />
+
+                <!-- ANIMATED NUMERICAL SCORE -->
+
+                <TextView
+                    android:id="@+id/messageRiskScore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginBottom="8dp"
+                    android:text="--"
+                    android:textColor="@color/text_primary"
+                    android:textSize="34sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:includeFontPadding="false" />
+
+            </FrameLayout>
+
+            <!-- RISK SCORE LABEL -->
+
+            <TextView
+                style="@style/SentrixLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="RISK SCORE / 100" />
+
+            <!-- RISK CLASSIFICATION -->
+
+            <TextView
+                android:id="@+id/messageRiskLevel"
+                style="@style/SentrixLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="AWAITING ANALYSIS" />
+
+            <!-- RESULT TITLE -->
+
+            <TextView
+                android:id="@+id/messageResultTitle"
+                style="@style/SentrixHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textSize="20sp"
+                android:text="Ready to analyze" />
+
+            <!-- RESULT DESCRIPTION -->
+
+            <TextView
+                android:id="@+id/messageResultDescription"
+                style="@style/SentrixBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textSize="12sp"
+                android:text="Enter a message to begin." />
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- DETECTED SCAM INDICATORS -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:id="@+id/messageIndicatorsSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/SentrixTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Detected indicators"
+                android:textSize="18sp" />
+
+            <!-- INDICATORS ADDED THROUGH JAVA -->
+
+            <LinearLayout
+                android:id="@+id/messageIndicatorsList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- SECURITY RECOMMENDATIONS -->
+        <!-- ================================= -->
+
+        <LinearLayout
+            android:id="@+id/messageRecommendationCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="14dp"
+            android:visibility="gone">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/SentrixSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:drawableStartCompat="@drawable/ic_live_shield"
+                app:drawableTint="@color/primary"
+                android:drawablePadding="10dp"
+                android:gravity="center_vertical"
+                android:text="Security recommendation" />
+
+            <TextView
+                android:id="@+id/messageRecommendationText"
+                style="@style/SentrixBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="3dp" />
+
+        </LinearLayout>
+
+        <!-- ================================= -->
+        <!-- PRIVACY NOTICE -->
+        <!-- ================================= -->
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/SentrixCaption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            app:drawableStartCompat="@drawable/ic_encrypt"
+            app:drawableTint="@color/success"
+            android:drawablePadding="8dp"
+            android:padding="6dp"
+            android:text="Private, on-device analysis." />
+
+        <!-- BOTTOM SPACING -->
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="8dp" />
+
+    </LinearLayout>
+
+</ScrollView>
