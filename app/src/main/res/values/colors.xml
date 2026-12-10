@@ -1,32 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Obsidian Defense Theme -->
-    <color name="background">#090D14</color>
-    <color name="surface">#131C29</color>
-    <color name="surface_variant">#1B2838</color>
-    <color name="surface_elevated">#202F42</color>
+    <!-- App Background & Surface Colors (Light Mode) -->
+    <color name="background">#F1F5F9</color>
+    <color name="screen_start">#E2E8F0</color>
+    <color name="screen_center">#F1F5F9</color>
+    <color name="screen_end">#F8FAFC</color>
 
-    <!-- Brand Colors -->
-    <color name="primary">#22D3EE</color>
-    <color name="primary_dark">#0891B2</color>
-    <color name="secondary">#A78BFA</color>
-    <color name="secondary_dark">#7C3AED</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F8FAFC</color>
+    <color name="surface_elevated">#FFFFFF</color>
 
-    <!-- Text Colors -->
-    <color name="text_primary">#F8FAFC</color>
-    <color name="text_secondary">#94A3B8</color>
+    <color name="card_gradient_start">#FFFFFF</color>
+    <color name="card_gradient_end">#F1F5F9</color>
+
+    <color name="hero_gradient_start">#E0F2FE</color>
+    <color name="hero_gradient_center">#F0F9FF</color>
+    <color name="hero_gradient_end">#E2E8F0</color>
+    <color name="hero_stroke">#BAE6FD</color>
+
+    <color name="icon_container_bg">#E0F2FE</color>
+    <color name="icon_container_stroke">#7DD3FC</color>
+
+    <color name="nav_active_bg">#E0F2FE</color>
+    <color name="nav_background">#FFFFFF</color>
+
+    <!-- Brand Colors (Light Mode readable) -->
+    <color name="primary">#0284C7</color>
+    <color name="primary_dark">#0369A1</color>
+    <color name="secondary">#7C3AED</color>
+    <color name="secondary_dark">#6D28D9</color>
+
+    <!-- Text Colors (Light Mode) -->
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
     <color name="text_muted">#64748B</color>
 
     <!-- Security Status Colors -->
-    <color name="success">#34D399</color>
-    <color name="warning">#FBBF24</color>
-    <color name="danger">#FB7185</color>
-    <color name="critical">#EF4444</color>
-    <color name="info">#60A5FA</color>
+    <color name="success">#059669</color>
+    <color name="warning">#D97706</color>
+    <color name="danger">#E11D48</color>
+    <color name="critical">#DC2626</color>
+    <color name="info">#2563EB</color>
 
-    <!-- Borders and Dividers -->
-    <color name="border">#263548</color>
-    <color name="divider">#1E293B</color>
+    <!-- Borders and Dividers (Light Mode) -->
+    <color name="border">#CBD5E1</color>
+    <color name="divider">#E2E8F0</color>
 
     <!-- Standard Colors -->
     <color name="black">#000000</color>

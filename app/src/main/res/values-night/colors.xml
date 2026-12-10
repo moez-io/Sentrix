@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- App Background & Surface Colors (Dark Mode) -->
+    <color name="background">#090D14</color>
+    <color name="screen_start">#101C2C</color>
+    <color name="screen_center">#090D14</color>
+    <color name="screen_end">#090D14</color>
+
+    <color name="surface">#131C29</color>
+    <color name="surface_variant">#1B2838</color>
+    <color name="surface_elevated">#202F42</color>
+
+    <color name="card_gradient_start">#172332</color>
+    <color name="card_gradient_end">#111925</color>
+
+    <color name="hero_gradient_start">#1A3948</color>
+    <color name="hero_gradient_center">#122330</color>
+    <color name="hero_gradient_end">#0D1520</color>
+    <color name="hero_stroke">#294653</color>
+
+    <color name="icon_container_bg">#102B36</color>
+    <color name="icon_container_stroke">#254450</color>
+
+    <color name="nav_active_bg">#15343F</color>
+    <color name="nav_background">#101823</color>
+
+    <!-- Brand Colors (Dark Mode) -->
+    <color name="primary">#22D3EE</color>
+    <color name="primary_dark">#0891B2</color>
+    <color name="secondary">#A78BFA</color>
+    <color name="secondary_dark">#7C3AED</color>
+
+    <!-- Text Colors (Dark Mode) -->
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_muted">#64748B</color>
+
+    <!-- Security Status Colors -->
+    <color name="success">#34D399</color>
+    <color name="warning">#FBBF24</color>
+    <color name="danger">#FB7185</color>
+    <color name="critical">#EF4444</color>
+    <color name="info">#60A5FA</color>
+
+    <!-- Borders and Dividers (Dark Mode) -->
+    <color name="border">#263548</color>
+    <color name="divider">#1E293B</color>
+
+    <!-- Standard Colors -->
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="transparent">#00000000</color>
+
+</resources>

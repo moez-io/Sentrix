@@ -1,347 +1,391 @@
-<ScrollView
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/deviceScanRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_screen"
-    android:fillViewport="true"
-    android:scrollbars="none">
+    android:orientation="vertical"
+    android:focusableInTouchMode="true">
+
+    <!-- FIXED HEADER -->
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:minHeight="64dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:background="@color/background">
 
-        <!-- HEADER -->
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/deviceBackButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_icon_container"
-                android:padding="12dp"
-                android:rotation="180"
-                app:srcCompat="@drawable/ic_arrow_right"
-                app:tint="@color/text_primary"
-                android:contentDescription="Go back"
-                android:clickable="true"
-                android:focusable="true" />
-
-            <TextView
-                style="@style/SentrixTitle"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="14dp"
-                android:text="Device Security" />
-
-            <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:src="@drawable/ic_sentrix_logo"
-                android:importantForAccessibility="no" />
-
-        </LinearLayout>
-
-        <!-- INTRODUCTION -->
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/deviceBackButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_icon_container"
+            android:padding="12dp"
+            android:rotation="180"
+            app:srcCompat="@drawable/ic_arrow_right"
+            app:tint="@color/text_primary"
+            android:contentDescription="Go back"
+            android:clickable="true"
+            android:focusable="true" />
 
         <TextView
-            style="@style/SentrixLabel"
-            android:layout_width="match_parent"
+            style="@style/SentrixTitle"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
-            android:text="SENTRIX / DEVICE INTELLIGENCE" />
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:text="Device Security"
+            android:textSize="18sp" />
 
-        <TextView
-            style="@style/SentrixDisplay"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Know your device." />
+        <ImageView
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:src="@drawable/ic_sentrix_logo"
+            android:importantForAccessibility="no" />
 
-        <TextView
-            style="@style/SentrixBody"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Identify security weaknesses before they become risks." />
+    </LinearLayout>
 
-        <!-- SECURITY SCANNER HERO -->
+    <!-- HEADER DIVIDER -->
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
+    <!-- SCROLLABLE SCREEN CONTENT -->
+
+    <ScrollView
+        android:id="@+id/deviceScanScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:clipToPadding="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/bg_hero_card"
             android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:padding="16dp">
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp">
 
-            <ImageView
-                android:id="@+id/deviceScanGraphic"
-                android:layout_width="match_parent"
-                android:layout_height="170dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_device_security"
-                android:importantForAccessibility="no" />
+            <!-- INTRODUCTION -->
 
             <TextView
-                android:id="@+id/deviceScanLabel"
                 style="@style/SentrixLabel"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="AWAITING ASSESSMENT" />
+                android:text="SENTRIX / DEVICE INTELLIGENCE" />
 
             <TextView
-                android:id="@+id/deviceScanTitle"
-                style="@style/SentrixHeading"
+                style="@style/SentrixDisplay"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:gravity="center"
-                android:text="Ready to scan" />
+                android:text="Know your device."
+                android:textSize="28sp" />
 
             <TextView
-                android:id="@+id/deviceScanStatus"
                 style="@style/SentrixBody"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:gravity="center"
-                android:text="No assessment performed yet." />
+                android:text="Identify security weaknesses before they become risks." />
 
-            <ProgressBar
-                android:id="@+id/deviceScanProgress"
-                style="?android:attr/progressBarStyleHorizontal"
+            <!-- SECURITY SCANNER HERO -->
+
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="8dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:progressTint="@color/primary"
-                android:indeterminateTint="@color/primary"
-                android:max="100"
-                android:progress="0"
-                android:visibility="gone" />
+                android:background="@drawable/bg_hero_card"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:padding="16dp">
+
+                <ImageView
+                    android:id="@+id/deviceScanGraphic"
+                    android:layout_width="match_parent"
+                    android:layout_height="146dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_device_security"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/deviceScanLabel"
+                    style="@style/SentrixLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="AWAITING ASSESSMENT" />
+
+                <TextView
+                    android:id="@+id/deviceScanTitle"
+                    style="@style/SentrixHeading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="Ready to scan"
+                    android:textSize="23sp" />
+
+                <TextView
+                    android:id="@+id/deviceScanStatus"
+                    style="@style/SentrixBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="No assessment performed yet." />
+
+                <ProgressBar
+                    android:id="@+id/deviceScanProgress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="12dp"
+                    android:progressTint="@color/primary"
+                    android:indeterminateTint="@color/primary"
+                    android:max="100"
+                    android:progress="0"
+                    android:visibility="gone" />
+
+                <!-- START ASSESSMENT -->
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/deviceScanButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_primary_button"
+                    app:drawableStartCompat="@drawable/ic_scan"
+                    app:drawableEndCompat="@drawable/ic_arrow_right"
+                    app:drawableTint="@color/background"
+                    android:drawablePadding="8dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:gravity="center"
+                    android:text="Start assessment"
+                    android:textColor="@color/background"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+            </LinearLayout>
+
+            <!-- SECURITY CHECKPOINTS -->
+
+            <TextView
+                style="@style/SentrixTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Security checkpoints"
+                android:textSize="18sp" />
+
+            <!-- SCREEN LOCK -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="76dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="12dp">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_icon_container"
+                    android:padding="10dp"
+                    app:srcCompat="@drawable/ic_encrypt"
+                    app:tint="@color/primary"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SentrixSubtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Screen lock"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        style="@style/SentrixCaption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Device authentication" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/deviceLockValue"
+                    style="@style/SentrixCaption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:maxWidth="100dp"
+                    android:gravity="end"
+                    android:text="Pending" />
+
+            </LinearLayout>
+
+            <!-- SECURITY PATCH -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="76dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_card"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="12dp">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_icon_container"
+                    android:padding="10dp"
+                    app:srcCompat="@drawable/ic_live_shield"
+                    app:tint="@color/primary"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SentrixSubtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Security patch"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        style="@style/SentrixCaption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Installed patch date" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/devicePatchValue"
+                    style="@style/SentrixCaption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:maxWidth="100dp"
+                    android:gravity="end"
+                    android:text="Pending" />
+
+            </LinearLayout>
+
+            <!-- ANDROID VERSION -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="76dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_card"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="12dp">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_icon_container"
+                    android:padding="6dp"
+                    app:srcCompat="@drawable/ic_device_security"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SentrixSubtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Android version"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        style="@style/SentrixCaption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Operating system information" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/deviceAndroidValue"
+                    style="@style/SentrixCaption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:maxWidth="100dp"
+                    android:gravity="end"
+                    android:text="Pending" />
+
+            </LinearLayout>
+
+            <!-- PRIVACY INFORMATION -->
 
             <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/deviceScanButton"
+                style="@style/SentrixCaption"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="18dp"
-                android:background="@drawable/bg_primary_button"
-                app:drawableStartCompat="@drawable/ic_scan"
-                app:drawableEndCompat="@drawable/ic_arrow_right"
-                app:drawableTint="@color/background"
-                android:drawablePadding="8dp"
-                android:paddingStart="14dp"
-                android:paddingEnd="14dp"
-                android:gravity="center"
-                android:text="Start assessment"
-                android:textColor="@color/background"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:clickable="true"
-                android:focusable="true" />
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:layout_marginTop="16dp"
+                app:drawableStartCompat="@drawable/ic_encrypt"
+                app:drawableTint="@color/success"
+                android:drawablePadding="10dp"
+                android:gravity="center_vertical"
+                android:padding="12dp"
+                android:text="Designed for on-device assessment." />
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="8dp" />
 
         </LinearLayout>
 
-        <!-- SECURITY CHECKPOINTS -->
+    </ScrollView>
 
-        <TextView
-            style="@style/SentrixTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Security checkpoints" />
-
-        <!-- SCREEN LOCK -->
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="76dp"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/bg_card"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:padding="12dp">
-
-            <androidx.appcompat.widget.AppCompatImageView
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:background="@drawable/bg_icon_container"
-                android:padding="10dp"
-                app:srcCompat="@drawable/ic_encrypt"
-                app:tint="@color/primary"
-                android:importantForAccessibility="no" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="12dp"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/SentrixSubtitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Screen lock" />
-
-                <TextView
-                    style="@style/SentrixCaption"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Device authentication" />
-
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/deviceLockValue"
-                style="@style/SentrixCaption"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:maxWidth="100dp"
-                android:text="Pending" />
-
-        </LinearLayout>
-
-        <!-- SECURITY PATCH -->
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="76dp"
-            android:layout_marginTop="10dp"
-            android:background="@drawable/bg_card"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:padding="12dp">
-
-            <androidx.appcompat.widget.AppCompatImageView
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:background="@drawable/bg_icon_container"
-                android:padding="10dp"
-                app:srcCompat="@drawable/ic_live_shield"
-                app:tint="@color/primary"
-                android:importantForAccessibility="no" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="12dp"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/SentrixSubtitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Security patch" />
-
-                <TextView
-                    style="@style/SentrixCaption"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Installed patch date" />
-
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/devicePatchValue"
-                style="@style/SentrixCaption"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:maxWidth="100dp"
-                android:text="Pending" />
-
-        </LinearLayout>
-
-        <!-- ANDROID VERSION -->
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="76dp"
-            android:layout_marginTop="10dp"
-            android:background="@drawable/bg_card"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:padding="12dp">
-
-            <androidx.appcompat.widget.AppCompatImageView
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:background="@drawable/bg_icon_container"
-                android:padding="6dp"
-                app:srcCompat="@drawable/ic_device_security"
-                android:importantForAccessibility="no" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="12dp"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/SentrixSubtitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Android version" />
-
-                <TextView
-                    style="@style/SentrixCaption"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Operating system information" />
-
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/deviceAndroidValue"
-                style="@style/SentrixCaption"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:maxWidth="100dp"
-                android:text="Pending" />
-
-        </LinearLayout>
-
-        <!-- PRIVACY INFORMATION -->
-
-        <androidx.appcompat.widget.AppCompatTextView
-            style="@style/SentrixCaption"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:layout_marginTop="20dp"
-            app:drawableStartCompat="@drawable/ic_encrypt"
-            app:drawableTint="@color/success"
-            android:drawablePadding="10dp"
-            android:gravity="center_vertical"
-            android:padding="12dp"
-            android:text="Designed for on-device assessment." />
-
-        <Space
-            android:layout_width="match_parent"
-            android:layout_height="16dp" />
-
-    </LinearLayout>
-
-</ScrollView>
+</LinearLayout>

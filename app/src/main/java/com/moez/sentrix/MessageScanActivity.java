@@ -148,13 +148,16 @@ public class MessageScanActivity extends AppCompatActivity {
 
     private void configureSystemBars() {
 
-        WindowCompat.getInsetsController(
-                getWindow(), root
-        ).setAppearanceLightStatusBars(false);
+        boolean lightMode =
+                !SentrixApplication.isDarkMode(this);
 
         WindowCompat.getInsetsController(
                 getWindow(), root
-        ).setAppearanceLightNavigationBars(false);
+        ).setAppearanceLightStatusBars(lightMode);
+
+        WindowCompat.getInsetsController(
+                getWindow(), root
+        ).setAppearanceLightNavigationBars(lightMode);
 
         ViewCompat.setOnApplyWindowInsetsListener(
 

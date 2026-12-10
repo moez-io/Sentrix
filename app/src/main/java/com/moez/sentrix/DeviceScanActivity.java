@@ -18,8 +18,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 public class DeviceScanActivity extends AppCompatActivity {
+
+    private View root;
 
     private ImageView deviceGraphic;
 
@@ -38,6 +41,10 @@ public class DeviceScanActivity extends AppCompatActivity {
 
     private boolean assessed = false;
 
+    // =====================================
+    // ACTIVITY INITIALIZATION
+    // =====================================
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -50,7 +57,9 @@ public class DeviceScanActivity extends AppCompatActivity {
         setContentView(R.layout.activity_device_scan);
 
         initializeViews();
+
         configureSystemBars();
+
         initializeButtons();
 
         if (savedInstanceState != null
@@ -60,9 +69,15 @@ public class DeviceScanActivity extends AppCompatActivity {
         }
     }
 
+    // =====================================
     // INITIALIZE COMPONENTS
+    // =====================================
 
     private void initializeViews() {
+
+        root = findViewById(
+                R.id.deviceScanRoot
+        );
 
         deviceGraphic = findViewById(
                 R.id.deviceScanGraphic
@@ -99,42 +114,65 @@ public class DeviceScanActivity extends AppCompatActivity {
         androidValue = findViewById(
                 R.id.deviceAndroidValue
         );
+
+        root.setFocusableInTouchMode(true);
+
+        root.requestFocus();
     }
 
-    // SYSTEM BAR SPACING
+    // =====================================
+    // DARK / WHITE MODE SYSTEM BARS
+    // =====================================
 
     private void configureSystemBars() {
 
-        View root = findViewById(
-                R.id.deviceScanRoot
+        boolean lightMode =
+                !SentrixApplication.isDarkMode(this);
+
+        WindowInsetsControllerCompat controller =
+                WindowCompat.getInsetsController(
+                        getWindow(),
+                        root
+                );
+
+        controller.setAppearanceLightStatusBars(
+                lightMode
         );
 
-        WindowCompat.getInsetsController(
-                getWindow(), root
-        ).setAppearanceLightStatusBars(false);
+        controller.setAppearanceLightNavigationBars(
+                lightMode
+        );
 
-        WindowCompat.getInsetsController(
-                getWindow(), root
-        ).setAppearanceLightNavigationBars(false);
+        final int left = root.getPaddingLeft();
 
-        int left = root.getPaddingLeft();
-        int top = root.getPaddingTop();
-        int right = root.getPaddingRight();
-        int bottom = root.getPaddingBottom();
+        final int top = root.getPaddingTop();
+
+        final int right = root.getPaddingRight();
+
+        final int bottom = root.getPaddingBottom();
 
         ViewCompat.setOnApplyWindowInsetsListener(
+
                 root,
+
                 (view, windowInsets) -> {
 
-                    Insets insets = windowInsets.getInsets(
-                            WindowInsetsCompat.Type.systemBars()
-                                    | WindowInsetsCompat.Type.displayCutout()
-                    );
+                    Insets insets =
+                            windowInsets.getInsets(
+
+                                    WindowInsetsCompat.Type.systemBars()
+
+                                            | WindowInsetsCompat.Type.displayCutout()
+                            );
 
                     view.setPadding(
+
                             left + insets.left,
+
                             top + insets.top,
+
                             right + insets.right,
+
                             bottom + insets.bottom
                     );
 
@@ -145,16 +183,20 @@ public class DeviceScanActivity extends AppCompatActivity {
         ViewCompat.requestApplyInsets(root);
     }
 
+    // =====================================
     // BUTTON ACTIONS
+    // =====================================
 
     private void initializeButtons() {
 
         findViewById(R.id.deviceBackButton)
+
                 .setOnClickListener(view -> finish());
 
         scanButton.setOnClickListener(view -> {
 
             view.performHapticFeedback(
+
                     HapticFeedbackConstants.VIRTUAL_KEY
             );
 
@@ -162,21 +204,21 @@ public class DeviceScanActivity extends AppCompatActivity {
         });
     }
 
-    // ACTUAL DEVICE SECURITY CHECKS
+    // =====================================
+    // ACTUAL DEVICE SECURITY ASSESSMENT
+    // =====================================
 
     private void runAssessment(boolean animate) {
 
-        scanLabel.setText("ASSESSMENT COMPLETE");
-
-        // CHECK SCREEN LOCK
+        // SCREEN LOCK CHECK
 
         KeyguardManager manager =
                 getSystemService(KeyguardManager.class);
 
         boolean known = manager != null;
 
-        boolean secure = known
-                && manager.isDeviceSecure();
+        boolean secure =
+                known && manager.isDeviceSecure();
 
         if (!known) {
 
@@ -203,13 +245,17 @@ public class DeviceScanActivity extends AppCompatActivity {
             );
         }
 
-        // CHECK SECURITY PATCH
+        // SECURITY PATCH CHECK
 
-        String patch = Build.VERSION.SECURITY_PATCH;
+        String patch =
+                Build.VERSION.SECURITY_PATCH;
 
         patchValue.setText(
+
                 patch == null || patch.isEmpty()
+
                         ? "Unknown"
+
                         : patch
         );
 
@@ -217,9 +263,10 @@ public class DeviceScanActivity extends AppCompatActivity {
                 getColor(R.color.text_primary)
         );
 
-        // CHECK ANDROID VERSION
+        // ANDROID VERSION CHECK
 
         androidValue.setText(
+
                 "Android " + Build.VERSION.RELEASE
         );
 
@@ -227,36 +274,64 @@ public class DeviceScanActivity extends AppCompatActivity {
                 getColor(R.color.text_primary)
         );
 
+        // =====================================
         // DISPLAY ASSESSMENT RESULT
+        // =====================================
+
+        scanLabel.setText(
+                "ASSESSMENT COMPLETE"
+        );
 
         if (!known) {
 
-            scanTitle.setText("Review required");
+            scanTitle.setText(
+                    "Review required"
+            );
+
+            scanTitle.setTextColor(
+                    getColor(R.color.warning)
+            );
 
             scanStatus.setText(
+
                     "Screen lock status could not be verified."
             );
 
         } else if (!secure) {
 
-            scanTitle.setText("Action recommended");
+            scanTitle.setText(
+                    "Action recommended"
+            );
+
+            scanTitle.setTextColor(
+                    getColor(R.color.danger)
+            );
 
             scanStatus.setText(
+
                     "Set a secure PIN, password or pattern "
                             + "to improve your device security."
             );
 
         } else {
 
-            scanTitle.setText("Device reviewed");
+            scanTitle.setText(
+                    "Device reviewed"
+            );
+
+            scanTitle.setTextColor(
+                    getColor(R.color.success)
+            );
 
             scanStatus.setText(
+
                     "Screen lock is enabled. Review your "
                             + "Android version and security patch below."
             );
         }
 
         scanProgress.setProgress(100);
+
         scanProgress.setVisibility(View.GONE);
 
         scanButton.setText("Scan again");
@@ -266,20 +341,27 @@ public class DeviceScanActivity extends AppCompatActivity {
         if (animate) {
 
             animateResult(lockValue, 0);
+
             animateResult(patchValue, 100);
+
             animateResult(androidValue, 200);
         }
     }
 
+    // =====================================
     // SYSTEM ANIMATION PREFERENCE
+    // =====================================
 
     private boolean motionEnabled() {
 
         return Build.VERSION.SDK_INT < 26
+
                 || ValueAnimator.areAnimatorsEnabled();
     }
 
+    // =====================================
     // SCANNER BREATHING ANIMATION
+    // =====================================
 
     private void startScannerAnimation() {
 
@@ -288,10 +370,7 @@ public class DeviceScanActivity extends AppCompatActivity {
             return;
         }
 
-        if (pulseAnimator != null) {
-
-            pulseAnimator.cancel();
-        }
+        stopScannerAnimation();
 
         pulseAnimator =
                 ObjectAnimator.ofPropertyValuesHolder(
@@ -299,19 +378,22 @@ public class DeviceScanActivity extends AppCompatActivity {
                         deviceGraphic,
 
                         PropertyValuesHolder.ofFloat(
+
                                 "scaleX", 1f, 1.035f
                         ),
 
                         PropertyValuesHolder.ofFloat(
+
                                 "scaleY", 1f, 1.035f
                         ),
 
                         PropertyValuesHolder.ofFloat(
+
                                 "alpha", 0.88f, 1f
                         )
                 );
 
-        pulseAnimator.setDuration(1800);
+        pulseAnimator.setDuration(1800L);
 
         pulseAnimator.setRepeatCount(
                 ValueAnimator.INFINITE
@@ -322,19 +404,46 @@ public class DeviceScanActivity extends AppCompatActivity {
         );
 
         pulseAnimator.setInterpolator(
+
                 new AccelerateDecelerateInterpolator()
         );
 
         pulseAnimator.start();
     }
 
-    // SEQUENTIAL RESULT ANIMATION
+    // =====================================
+    // STOP SCANNER ANIMATION
+    // =====================================
 
-    private void animateResult(View view, long delay) {
+    private void stopScannerAnimation() {
+
+        if (pulseAnimator != null) {
+
+            pulseAnimator.cancel();
+
+            pulseAnimator = null;
+        }
+
+        deviceGraphic.setScaleX(1f);
+
+        deviceGraphic.setScaleY(1f);
+
+        deviceGraphic.setAlpha(1f);
+    }
+
+    // =====================================
+    // SEQUENTIAL RESULT ANIMATION
+    // =====================================
+
+    private void animateResult(
+            View view,
+            long delay
+    ) {
 
         view.animate().cancel();
 
         view.setAlpha(1f);
+
         view.setTranslationY(0f);
 
         if (!motionEnabled()) {
@@ -345,7 +454,9 @@ public class DeviceScanActivity extends AppCompatActivity {
         view.setAlpha(0f);
 
         view.setTranslationY(
+
                 8f * getResources()
+
                         .getDisplayMetrics().density
         );
 
@@ -357,7 +468,7 @@ public class DeviceScanActivity extends AppCompatActivity {
 
                 .setStartDelay(delay)
 
-                .setDuration(350)
+                .setDuration(350L)
 
                 .start();
     }
@@ -365,11 +476,15 @@ public class DeviceScanActivity extends AppCompatActivity {
     private void resetResult(View view) {
 
         view.animate().cancel();
+
         view.setAlpha(1f);
+
         view.setTranslationY(0f);
     }
 
+    // =====================================
     // ACTIVITY LIFECYCLE
+    // =====================================
 
     @Override
     protected void onStart() {
@@ -382,28 +497,26 @@ public class DeviceScanActivity extends AppCompatActivity {
     @Override
     protected void onStop() {
 
-        if (pulseAnimator != null) {
-
-            pulseAnimator.cancel();
-
-            pulseAnimator = null;
-        }
-
-        deviceGraphic.setScaleX(1f);
-        deviceGraphic.setScaleY(1f);
-        deviceGraphic.setAlpha(1f);
+        stopScannerAnimation();
 
         resetResult(lockValue);
+
         resetResult(patchValue);
+
         resetResult(androidValue);
 
         super.onStop();
     }
 
     @Override
-    protected void onSaveInstanceState(Bundle outState) {
+    protected void onSaveInstanceState(
+            Bundle outState
+    ) {
 
-        outState.putBoolean("assessed", assessed);
+        outState.putBoolean(
+                "assessed",
+                assessed
+        );
 
         super.onSaveInstanceState(outState);
     }

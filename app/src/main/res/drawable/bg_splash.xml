@@ -6,8 +6,8 @@
         android:gradientRadius="300dp"
         android:centerX="0.5"
         android:centerY="0.42"
-        android:startColor="#142B3A"
-        android:centerColor="#0D1723"
-        android:endColor="#090D14" />
+        android:startColor="@color/hero_gradient_start"
+        android:centerColor="@color/screen_start"
+        android:endColor="@color/background" />
 
 </shape>

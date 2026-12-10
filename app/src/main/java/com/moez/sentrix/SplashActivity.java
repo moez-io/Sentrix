@@ -129,13 +129,16 @@ public class SplashActivity extends AppCompatActivity {
 
     private void configureSystemBars() {
 
-        WindowCompat.getInsetsController(
-                getWindow(), splashRoot
-        ).setAppearanceLightStatusBars(false);
+        boolean lightMode =
+                !SentrixApplication.isDarkMode(this);
 
         WindowCompat.getInsetsController(
                 getWindow(), splashRoot
-        ).setAppearanceLightNavigationBars(false);
+        ).setAppearanceLightStatusBars(lightMode);
+
+        WindowCompat.getInsetsController(
+                getWindow(), splashRoot
+        ).setAppearanceLightNavigationBars(lightMode);
 
         int left = splashRoot.getPaddingLeft();
         int top = splashRoot.getPaddingTop();

@@ -2,6 +2,7 @@ package com.moez.sentrix;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Build;
 import android.os.Bundle;
@@ -26,6 +27,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import java.util.Locale;
 
@@ -69,6 +71,8 @@ public class MainActivity extends AppCompatActivity {
     private TextView sectionPanelTitle;
     private TextView sectionPanelDescription;
 
+    private TextView themeToggleButton;
+
     // =====================================
     // NAVIGATION COMPONENTS
     // =====================================
@@ -84,8 +88,10 @@ public class MainActivity extends AppCompatActivity {
     private final View[] navIndicators =
             new View[5];
 
-    private final TextView[] toolItems =
-            new TextView[6];
+    // Automatically initialized according
+    // to the number of available tools.
+
+    private TextView[] toolItems;
 
     // =====================================
     // ANIMATION COMPONENTS
@@ -123,6 +129,8 @@ public class MainActivity extends AppCompatActivity {
         initializeNavigation();
 
         initializeDashboardActions();
+
+        initializeThemeSwitch();
 
         QuickActionMotion.attachTo(root);
 
@@ -170,13 +178,56 @@ public class MainActivity extends AppCompatActivity {
                 R.id.dashboardShield
         );
 
+        themeToggleButton = findViewById(
+                R.id.themeToggleButton
+        );
+
         dashboardMotion = new DashboardMotion(
                 dashboardOrbit,
                 dashboardShield
         );
 
         root.setFocusableInTouchMode(true);
+
         root.requestFocus();
+    }
+
+    // =====================================
+    // DARK / WHITE MODE
+    // =====================================
+
+    private void initializeThemeSwitch() {
+
+        updateThemeButton();
+
+        themeToggleButton.setOnClickListener(view -> {
+
+            performTouchFeedback(view);
+
+            SentrixApplication.toggleTheme(
+                    MainActivity.this
+            );
+        });
+    }
+
+    private void updateThemeButton() {
+
+        boolean darkMode =
+                SentrixApplication.isDarkMode(this);
+
+        themeToggleButton.setText(
+                darkMode ? "\u2600\uFE0E" : "\u263E\uFE0E"
+        );
+
+        themeToggleButton.setContentDescription(
+                darkMode
+                        ? "Switch to White Mode"
+                        : "Switch to Dark Mode"
+        );
+
+        themeToggleButton.setTextColor(
+                getColor(R.color.primary)
+        );
     }
 
     // =====================================
@@ -185,13 +236,34 @@ public class MainActivity extends AppCompatActivity {
 
     private void configureSystemBars() {
 
-        WindowCompat.getInsetsController(
-                getWindow(), root
-        ).setAppearanceLightStatusBars(false);
+        boolean lightMode =
+                !SentrixApplication.isDarkMode(this);
 
-        WindowCompat.getInsetsController(
-                getWindow(), root
-        ).setAppearanceLightNavigationBars(false);
+        WindowInsetsControllerCompat controller =
+                WindowCompat.getInsetsController(
+                        getWindow(),
+                        root
+                );
+
+        controller.setAppearanceLightStatusBars(
+                lightMode
+        );
+
+        controller.setAppearanceLightNavigationBars(
+                lightMode
+        );
+
+        final int originalLeft =
+                root.getPaddingLeft();
+
+        final int originalTop =
+                root.getPaddingTop();
+
+        final int originalRight =
+                root.getPaddingRight();
+
+        final int originalBottom =
+                root.getPaddingBottom();
 
         ViewCompat.setOnApplyWindowInsetsListener(
 
@@ -210,13 +282,13 @@ public class MainActivity extends AppCompatActivity {
 
                     view.setPadding(
 
-                            insets.left,
+                            originalLeft + insets.left,
 
-                            insets.top,
+                            originalTop + insets.top,
 
-                            insets.right,
+                            originalRight + insets.right,
 
-                            insets.bottom
+                            originalBottom + insets.bottom
                     );
 
                     return windowInsets;
@@ -306,15 +378,30 @@ public class MainActivity extends AppCompatActivity {
                         R.id.sectionPanelDescription
                 );
 
+        // ALL AVAILABLE SECURITY TOOLS
+
         int[] toolIds = {
 
                 R.id.toolDevice,
+
                 R.id.toolMessage,
+
                 R.id.toolLink,
+
                 R.id.toolApk,
+
                 R.id.toolEncryption,
-                R.id.toolProtection
+
+                R.id.toolProtection,
+
+                R.id.toolAdvancedSecurity,
+
+                R.id.toolTerminal
         };
+
+        // Automatic array size.
+
+        toolItems = new TextView[toolIds.length];
 
         for (int i = 0; i < toolIds.length; i++) {
 
@@ -326,6 +413,8 @@ public class MainActivity extends AppCompatActivity {
             TextView item = toolItems[i];
 
             item.setFocusable(true);
+
+            item.setClickable(true);
 
             item.setOnClickListener(view -> {
 
@@ -347,46 +436,65 @@ public class MainActivity extends AppCompatActivity {
         int[] buttonIds = {
 
                 R.id.navHome,
+
                 R.id.navTools,
+
                 R.id.navActivity,
+
                 R.id.navMissions,
+
                 R.id.navProfile
         };
 
         int[] iconIds = {
 
                 R.id.navHomeIcon,
+
                 R.id.navToolsIcon,
+
                 R.id.navActivityIcon,
+
                 R.id.navMissionsIcon,
+
                 R.id.navProfileIcon
         };
 
         int[] textIds = {
 
                 R.id.navHomeText,
+
                 R.id.navToolsText,
+
                 R.id.navActivityText,
+
                 R.id.navMissionsText,
+
                 R.id.navProfileText
         };
 
         int[] indicatorIds = {
 
                 R.id.navHomeIndicator,
+
                 R.id.navToolsIndicator,
+
                 R.id.navActivityIndicator,
+
                 R.id.navMissionsIndicator,
+
                 R.id.navProfileIndicator
         };
 
         for (int i = 0; i < 5; i++) {
 
-            navButtons[i] = findViewById(buttonIds[i]);
+            navButtons[i] =
+                    findViewById(buttonIds[i]);
 
-            navIcons[i] = findViewById(iconIds[i]);
+            navIcons[i] =
+                    findViewById(iconIds[i]);
 
-            navTexts[i] = findViewById(textIds[i]);
+            navTexts[i] =
+                    findViewById(textIds[i]);
 
             navIndicators[i] =
                     findViewById(indicatorIds[i]);
@@ -408,28 +516,29 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // =====================================
-    // PREMIUM NAVIGATION ANIMATIONS
+    // NAVIGATION APPEARANCE
     // =====================================
 
     private void updateNavigationState() {
 
-        int primaryColor = getColor(
-                R.color.primary
-        );
+        int primaryColor =
+                getColor(R.color.primary);
 
-        int secondaryColor = getColor(
-                R.color.text_secondary
-        );
+        int secondaryColor =
+                getColor(R.color.text_secondary);
 
         for (int i = 0; i < 5; i++) {
 
-            boolean selected = i == currentTab;
+            boolean selected =
+                    i == currentTab;
 
             boolean wasSelected =
                     navButtons[i].isSelected();
 
             int color = selected
+
                     ? primaryColor
+
                     : secondaryColor;
 
             // Reset previous animations.
@@ -454,7 +563,7 @@ public class MainActivity extends AppCompatActivity {
 
             navIndicators[i].setAlpha(1f);
 
-            // Set selected tab colors.
+            // Selected tab appearance.
 
             navButtons[i].setSelected(selected);
 
@@ -499,7 +608,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // =====================================
-    // NAVIGATION ICON POP-UP
+    // NAVIGATION ICON ANIMATION
     // =====================================
 
     private void animateNavigationIcon(int index) {
@@ -561,7 +670,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // =====================================
-    // CYAN INDICATOR ANIMATION
+    // NAVIGATION INDICATOR ANIMATION
     // =====================================
 
     private void animateNavigationIndicator(int index) {
@@ -604,12 +713,13 @@ public class MainActivity extends AppCompatActivity {
 
         int previousTab = currentTab;
 
-
         currentTab = tab;
 
         updateNavigationState();
 
         backCallback.setEnabled(tab != HOME);
+
+        // HOME SCREEN
 
         if (tab == HOME) {
 
@@ -619,11 +729,17 @@ public class MainActivity extends AppCompatActivity {
 
             homeScroll.setVisibility(View.VISIBLE);
 
-            ScreenMotion.play(homeScroll, previousTab, tab);
+            ScreenMotion.play(
+                    homeScroll,
+                    previousTab,
+                    tab
+            );
 
             DashboardEntrance.play(homeScroll);
 
             startDashboardAnimations();
+
+            updateThemeButton();
 
             return;
         }
@@ -636,7 +752,6 @@ public class MainActivity extends AppCompatActivity {
 
         homeScroll.setVisibility(View.GONE);
 
-
         sectionScroll.setVisibility(View.VISIBLE);
 
         toolSearch.setVisibility(View.GONE);
@@ -648,6 +763,8 @@ public class MainActivity extends AppCompatActivity {
         sectionPanel.setVisibility(View.VISIBLE);
 
         switch (tab) {
+
+            // SECURITY TOOLS
 
             case TOOLS:
 
@@ -677,6 +794,8 @@ public class MainActivity extends AppCompatActivity {
 
                 break;
 
+            // SECURITY ACTIVITY
+
             case ACTIVITY:
 
                 configureSection(
@@ -690,11 +809,13 @@ public class MainActivity extends AppCompatActivity {
                         "No activity recorded",
 
                         "Your scan history and security alerts "
-                                + "will appear here when the "
-                                + "security modules are connected."
+                                + "will appear here when "
+                                + "security history is connected."
                 );
 
                 break;
+
+            // CYBER MISSIONS
 
             case MISSIONS:
 
@@ -713,6 +834,8 @@ public class MainActivity extends AppCompatActivity {
                 );
 
                 break;
+
+            // PROFILE
 
             case PROFILE:
 
@@ -735,7 +858,11 @@ public class MainActivity extends AppCompatActivity {
 
         sectionScroll.scrollTo(0, 0);
 
-        ScreenMotion.play(sectionScroll, previousTab, tab);
+        ScreenMotion.play(
+                sectionScroll,
+                previousTab,
+                tab
+        );
     }
 
     // =====================================
@@ -753,7 +880,6 @@ public class MainActivity extends AppCompatActivity {
             String panelTitle,
 
             String description
-
     ) {
 
         sectionTitle.setText(title);
@@ -768,48 +894,12 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // =====================================
-    // SCREEN TRANSITION ANIMATION
-    // =====================================
-
-    private void animateScreen(View screen) {
-
-        screen.animate().cancel();
-
-        screen.setAlpha(1f);
-
-        screen.setTranslationY(0f);
-
-        if (!motionEnabled()) {
-
-            return;
-        }
-
-        screen.setAlpha(0.70f);
-
-        screen.setTranslationY(dp(12));
-
-        screen.animate()
-
-                .alpha(1f)
-
-                .translationY(0f)
-
-                .setStartDelay(0)
-
-                .setDuration(280)
-
-                .setInterpolator(
-                        new DecelerateInterpolator()
-                )
-
-                .start();
-    }
-
-    // =====================================
     // DASHBOARD ACTIONS
     // =====================================
 
     private void initializeDashboardActions() {
+
+        // SEARCH BUTTON
 
         findViewById(R.id.searchButton)
 
@@ -845,17 +935,20 @@ public class MainActivity extends AppCompatActivity {
                     });
                 });
 
+        // DEVICE SCANNER
+
         findViewById(R.id.startScanButton)
 
                 .setOnClickListener(view -> {
 
                     performTouchFeedback(view);
 
-                    startActivity(new android.content.Intent(
-                            MainActivity.this,
+                    openActivity(
                             DeviceScanActivity.class
-                    ));
+                    );
                 });
+
+        // MESSAGE SCANNER
 
         findViewById(R.id.messageScanButton)
 
@@ -863,11 +956,12 @@ public class MainActivity extends AppCompatActivity {
 
                     performTouchFeedback(view);
 
-                    startActivity(new android.content.Intent(
-                            MainActivity.this,
+                    openActivity(
                             MessageScanActivity.class
-                    ));
+                    );
                 });
+
+        // LINK SCANNER
 
         findViewById(R.id.linkScanButton)
 
@@ -875,11 +969,12 @@ public class MainActivity extends AppCompatActivity {
 
                     performTouchFeedback(view);
 
-                    startActivity(new android.content.Intent(
-                            MainActivity.this,
+                    openActivity(
                             LinkScanActivity.class
-                    ));
+                    );
                 });
+
+        // APK SCANNER
 
         findViewById(R.id.apkScanButton)
 
@@ -887,11 +982,12 @@ public class MainActivity extends AppCompatActivity {
 
                     performTouchFeedback(view);
 
-                    startActivity(new android.content.Intent(
-                            MainActivity.this,
+                    openActivity(
                             ApkScanActivity.class
-                    ));
+                    );
                 });
+
+        // SECURE VAULT
 
         findViewById(R.id.encryptButton)
 
@@ -899,11 +995,12 @@ public class MainActivity extends AppCompatActivity {
 
                     performTouchFeedback(view);
 
-                    startActivity(new android.content.Intent(
-                            MainActivity.this,
+                    openActivity(
                             VaultActivity.class
-                    ));
+                    );
                 });
+
+        // LIVE SHIELD
 
         findViewById(R.id.liveProtectionButton)
 
@@ -911,8 +1008,12 @@ public class MainActivity extends AppCompatActivity {
 
                     performTouchFeedback(view);
 
-                    openTools("Live Shield");
+                    openActivity(
+                            LiveShieldActivity.class
+                    );
                 });
+
+        // NOTIFICATIONS
 
         findViewById(R.id.notificationButton)
 
@@ -922,6 +1023,24 @@ public class MainActivity extends AppCompatActivity {
 
                     showTab(ACTIVITY);
                 });
+    }
+
+    // =====================================
+    // OPEN ACTIVITY HELPER
+    // =====================================
+
+    private void openActivity(
+            Class<? extends android.app.Activity> activityClass
+    ) {
+
+        Intent intent = new Intent(
+
+                MainActivity.this,
+
+                activityClass
+        );
+
+        startActivity(intent);
     }
 
     // =====================================
@@ -960,7 +1079,8 @@ public class MainActivity extends AppCompatActivity {
 
                             int after
 
-                    ) {}
+                    ) {
+                    }
 
                     @Override
                     public void onTextChanged(
@@ -983,17 +1103,22 @@ public class MainActivity extends AppCompatActivity {
 
                             Editable s
 
-                    ) {}
+                    ) {
+                    }
                 }
         );
     }
 
-
+    // =====================================
+    // SEARCH FILTER
+    // =====================================
 
     private void filterTools(String query) {
 
         String searchText = query
+
                 .trim()
+
                 .toLowerCase(Locale.ROOT);
 
         int matches = 0;
@@ -1001,14 +1126,18 @@ public class MainActivity extends AppCompatActivity {
         for (TextView tool : toolItems) {
 
             String name = tool.getText()
+
                     .toString()
+
                     .toLowerCase(Locale.ROOT);
 
             boolean visible =
                     name.contains(searchText);
 
             SearchMotion.setResultVisible(
+
                     tool,
+
                     visible
             );
 
@@ -1018,7 +1147,7 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
-        // Device and App Security category
+        // DEVICE AND APP SECURITY CATEGORY
 
         View categoryDevice =
                 sectionScroll.findViewById(
@@ -1026,16 +1155,21 @@ public class MainActivity extends AppCompatActivity {
                 );
 
         boolean deviceVisible =
-                isToolVisible(R.id.toolDevice)
-                        || isToolVisible(R.id.toolApk);
+
+                toolMatches(R.id.toolDevice, searchText)
+
+                        || toolMatches(R.id.toolApk, searchText);
 
         categoryDevice.setVisibility(
+
                 deviceVisible
+
                         ? View.VISIBLE
+
                         : View.GONE
         );
 
-        // Scam and Phishing Defense category
+        // SCAM AND PHISHING CATEGORY
 
         View categoryThreat =
                 sectionScroll.findViewById(
@@ -1043,16 +1177,21 @@ public class MainActivity extends AppCompatActivity {
                 );
 
         boolean threatVisible =
-                isToolVisible(R.id.toolMessage)
-                        || isToolVisible(R.id.toolLink);
+
+                toolMatches(R.id.toolMessage, searchText)
+
+                        || toolMatches(R.id.toolLink, searchText);
 
         categoryThreat.setVisibility(
+
                 threatVisible
+
                         ? View.VISIBLE
+
                         : View.GONE
         );
 
-        // Privacy and Protection category
+        // PRIVACY AND PROTECTION CATEGORY
 
         View categoryPrivacy =
                 sectionScroll.findViewById(
@@ -1060,42 +1199,56 @@ public class MainActivity extends AppCompatActivity {
                 );
 
         boolean privacyVisible =
-                isToolVisible(R.id.toolEncryption)
-                        || isToolVisible(R.id.toolProtection);
+
+                toolMatches(R.id.toolEncryption, searchText)
+
+                        || toolMatches(R.id.toolProtection, searchText)
+
+                        || toolMatches(R.id.toolAdvancedSecurity, searchText)
+
+                        || toolMatches(R.id.toolTerminal, searchText);
 
         categoryPrivacy.setVisibility(
+
                 privacyVisible
+
                         ? View.VISIBLE
+
                         : View.GONE
         );
 
-        // Empty search results
+        // EMPTY SEARCH RESULTS
 
         SearchMotion.setResultVisible(
+
                 noResults,
+
                 currentTab == TOOLS && matches == 0
         );
     }
 
-    private boolean isToolVisible(int id) {
+    private boolean toolMatches(
+            int id,
+            String query
+    ) {
 
-        View tool = sectionScroll.findViewById(id);
+        TextView tool =
+                sectionScroll.findViewById(id);
 
         return tool != null
-                && tool.getVisibility() == View.VISIBLE;
+
+                && tool.getText()
+
+                .toString()
+
+                .toLowerCase(Locale.ROOT)
+
+                .contains(query);
     }
 
-
-    // Animated empty search message
-
-
-
-
     // =====================================
-    // SECURITY TOOL INFORMATION
+    // SECURITY TOOL NAVIGATION
     // =====================================
-
-
 
     private void showToolInformation(String toolName) {
 
@@ -1103,64 +1256,90 @@ public class MainActivity extends AppCompatActivity {
 
             case "Device Security Scan":
 
-                startActivity(new android.content.Intent(
-                        MainActivity.this,
+                openActivity(
                         DeviceScanActivity.class
-                ));
+                );
 
                 break;
 
             case "Message and Scam Scanner":
 
-                startActivity(new android.content.Intent(
-                        MainActivity.this,
+                openActivity(
                         MessageScanActivity.class
-                ));
+                );
 
                 break;
 
             case "Link and Phishing Scanner":
 
-                startActivity(new android.content.Intent(
-                        MainActivity.this,
+                openActivity(
                         LinkScanActivity.class
-                ));
+                );
 
                 break;
 
             case "APK Security Analysis":
 
-                startActivity(new android.content.Intent(
-                        MainActivity.this,
+                openActivity(
                         ApkScanActivity.class
-                ));
+                );
 
                 break;
 
             case "File Encryption and Vault":
 
-                startActivity(new android.content.Intent(
-                        MainActivity.this,
+                openActivity(
                         VaultActivity.class
-                ));
+                );
+
+                break;
+
+            case "Live Shield Protection":
+
+                openActivity(
+                        LiveShieldActivity.class
+                );
+
+                break;
+
+            case "Network Shield and Advanced Security Tools":
+
+                openActivity(
+                        AdvancedSecurityActivity.class
+                );
+
+                break;
+
+            // DEFENSIVE TERMINAL
+
+            case "Defensive Terminal":
+
+                openActivity(
+                        DefensiveTerminalActivity.class
+                );
 
                 break;
 
             default:
 
-                new androidx.appcompat.app.AlertDialog.Builder(this)
+                new AlertDialog.Builder(this)
+
                         .setTitle(toolName)
-                        .setMessage("This security module is currently under development.")
-                        .setPositiveButton("OK", null)
+
+                        .setMessage(
+                                "This security module is currently under development."
+                        )
+
+                        .setPositiveButton(
+                                "OK",
+                                null
+                        )
+
                         .show();
 
                 break;
         }
     }
-
-
-
-
 
     // =====================================
     // DASHBOARD ANIMATIONS
@@ -1237,6 +1416,7 @@ public class MainActivity extends AppCompatActivity {
         if (focusedView != null) {
 
             InputMethodManager keyboard =
+
                     (InputMethodManager)
                             getSystemService(
                                     Context.INPUT_METHOD_SERVICE
@@ -1280,6 +1460,8 @@ public class MainActivity extends AppCompatActivity {
 
         activityStarted = true;
 
+        updateThemeButton();
+
         startDashboardAnimations();
     }
 
@@ -1294,7 +1476,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
-    protected void onSaveInstanceState(Bundle outState) {
+    protected void onSaveInstanceState(
+            Bundle outState
+    ) {
 
         outState.putInt(
 

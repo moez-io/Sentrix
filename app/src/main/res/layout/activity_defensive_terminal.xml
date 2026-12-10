@@ -1,0 +1,216 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/terminalRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <!-- HEADER -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/terminalBackButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_icon_container"
+            android:padding="12dp"
+            android:rotation="180"
+            android:contentDescription="Go back"
+            android:clickable="true"
+            android:focusable="true"
+            app:srcCompat="@drawable/ic_arrow_right"
+            app:tint="@color/text_primary" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/SentrixTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Defense Terminal"
+                android:textSize="18sp" />
+
+            <TextView
+                style="@style/SentrixCaption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="SENTRIX COMMAND INTERFACE"
+                android:textSize="10sp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LOCAL"
+            android:textColor="@color/success"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- TERMINAL STATUS -->
+
+    <TextView
+        android:id="@+id/terminalStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="10dp"
+        android:fontFamily="monospace"
+        android:text="SESSION READY"
+        android:textColor="@color/primary"
+        android:textSize="12sp" />
+
+    <!-- TERMINAL OUTPUT -->
+
+    <ScrollView
+        android:id="@+id/terminalScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_card"
+        android:fillViewport="true"
+        android:padding="12dp">
+        <TextView
+        android:id="@+id/terminalOutput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="monospace"
+        android:text="Sentrix Terminal Ready."
+        android:textColor="#34D399"
+        android:textSize="12sp"
+        android:lineSpacingExtra="3dp"
+        android:textIsSelectable="true"
+        android:saveEnabled="false" />
+
+    </ScrollView>
+
+    <!-- QUICK COMMANDS -->
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/terminalHelp"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="help"
+                android:textAllCaps="false" />
+
+            <Button
+                android:id="@+id/terminalSecurity"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="security"
+                android:textAllCaps="false" />
+
+            <Button
+                android:id="@+id/terminalNetwork"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="network"
+                android:textAllCaps="false" />
+
+            <Button
+                android:id="@+id/terminalHistory"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="history"
+                android:textAllCaps="false" />
+
+            <Button
+                android:id="@+id/terminalClear"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="clear"
+                android:textAllCaps="false" />
+
+        </LinearLayout>
+
+    </HorizontalScrollView>
+
+    <!-- COMMAND INPUT -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_search"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="8dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="$"
+            android:textColor="@color/primary"
+            android:textSize="22sp" />
+
+        <EditText
+            android:id="@+id/terminalInput"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:fontFamily="monospace"
+            android:hint="Enter command"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:textSize="14sp"
+            android:paddingStart="10dp"
+            android:paddingEnd="8dp"
+            android:inputType="textNoSuggestions"
+            android:imeOptions="actionGo|flagNoPersonalizedLearning"
+            android:importantForAutofill="no"
+            android:saveEnabled="false"
+            android:maxLength="100"
+            android:singleLine="true" />
+
+        <TextView
+            android:id="@+id/terminalExecute"
+            android:layout_width="60dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_primary_button"
+            android:gravity="center"
+            android:text="RUN"
+            android:textColor="@color/background"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+    </LinearLayout>
+
+    <TextView
+        style="@style/SentrixCaption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="Authorized defensive commands only. No root access."
+        android:textSize="10sp" />
+
+</LinearLayout>

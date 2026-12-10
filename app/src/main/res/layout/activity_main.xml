@@ -7,7 +7,7 @@
     android:orientation="vertical"
     android:background="@drawable/bg_screen">
 
-    <!-- ================= SCROLLABLE DASHBOARD ================= -->
+    <!-- SCROLLABLE DASHBOARD -->
 
     <ScrollView
         android:id="@+id/homeScroll"
@@ -26,9 +26,10 @@
             android:paddingStart="20dp"
             android:paddingEnd="20dp"
             android:paddingTop="16dp"
-            android:paddingBottom="12dp">
+            android:paddingBottom="12dp"
+            android:focusableInTouchMode="true">
 
-            <!-- ================= HEADER ================= -->
+            <!-- HEADER -->
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -36,11 +37,15 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
+                <!-- SENTRIX LOGO -->
+
                 <ImageView
                     android:layout_width="38dp"
                     android:layout_height="38dp"
                     android:src="@drawable/ic_sentrix_logo"
                     android:importantForAccessibility="no" />
+
+                <!-- APPLICATION NAME -->
 
                 <TextView
                     android:layout_width="0dp"
@@ -48,10 +53,33 @@
                     android:layout_weight="1"
                     android:layout_marginStart="10dp"
                     android:text="SENTRIX"
-                    android:textSize="22sp"
+                    android:textSize="20sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.18"
+                    android:letterSpacing="0.12"
+                    android:maxLines="1"
                     android:textColor="@color/text_primary" />
+
+                <!-- COMPACT DARK / LIGHT MODE ICON -->
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/themeToggleButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_icon_container"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:text="☀"
+                    android:textColor="@color/primary"
+                    android:textSize="24sp"
+                    android:fontFamily="sans-serif"
+                    android:maxLines="1"
+                    android:contentDescription="Switch to White Mode"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <!-- NOTIFICATIONS -->
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/notificationButton"
@@ -61,11 +89,13 @@
                     android:background="@drawable/bg_icon_container"
                     app:srcCompat="@drawable/ic_notification"
                     app:tint="@color/text_secondary"
-                    android:contentDescription="Notifications" />
+                    android:contentDescription="Notifications"
+                    android:clickable="true"
+                    android:focusable="true" />
 
             </LinearLayout>
 
-            <!-- ================= WELCOME SECTION ================= -->
+            <!-- WELCOME SECTION -->
 
             <TextView
                 style="@style/SentrixLabel"
@@ -88,7 +118,7 @@
                 android:layout_marginTop="6dp"
                 android:text="A safer digital world starts here." />
 
-            <!-- ================= GLOBAL SEARCH ================= -->
+            <!-- GLOBAL SEARCH -->
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/searchButton"
@@ -108,7 +138,7 @@
                 android:clickable="true"
                 android:focusable="true" />
 
-            <!-- ================= SECURITY HERO CARD ================= -->
+            <!-- SECURITY HERO CARD -->
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -119,7 +149,7 @@
                 android:background="@drawable/bg_hero_card"
                 android:padding="14dp">
 
-                <!-- Cinematic Shield and Orbital Radar -->
+                <!-- SHIELD AND RADAR -->
 
                 <FrameLayout
                     android:layout_width="match_parent"
@@ -145,7 +175,7 @@
 
                 </FrameLayout>
 
-                <!-- Security Status -->
+                <!-- SECURITY STATUS -->
 
                 <TextView
                     style="@style/SentrixLabel"
@@ -171,7 +201,7 @@
                     android:gravity="center"
                     android:text="Your device assessment is pending." />
 
-                <!-- Security Scan Button -->
+                <!-- SECURITY SCAN BUTTON -->
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/startScanButton"
@@ -195,7 +225,7 @@
 
             </LinearLayout>
 
-            <!-- ================= QUICK ACTIONS ================= -->
+            <!-- QUICK ACTIONS -->
 
             <TextView
                 style="@style/SentrixTitle"
@@ -211,7 +241,7 @@
                 android:orientation="horizontal"
                 android:baselineAligned="false">
 
-                <!-- Message Scanner -->
+                <!-- MESSAGE SCANNER -->
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/messageScanButton"
@@ -233,7 +263,7 @@
                     android:clickable="true"
                     android:focusable="true" />
 
-                <!-- Link Scanner -->
+                <!-- LINK SCANNER -->
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/linkScanButton"
@@ -256,7 +286,7 @@
                     android:clickable="true"
                     android:focusable="true" />
 
-                <!-- APK Scanner -->
+                <!-- APK SCANNER -->
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/apkScanButton"
@@ -279,7 +309,7 @@
                     android:clickable="true"
                     android:focusable="true" />
 
-                <!-- File Encryption -->
+                <!-- SECURE VAULT -->
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/encryptButton"
@@ -303,7 +333,7 @@
 
             </LinearLayout>
 
-            <!-- ================= LIVE PROTECTION ================= -->
+            <!-- LIVE PROTECTION -->
 
             <TextView
                 style="@style/SentrixTitle"
@@ -350,7 +380,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
-                        android:text="Protection not configured" />
+                        android:text="Open security monitoring" />
 
                 </LinearLayout>
 
@@ -364,7 +394,7 @@
 
             </LinearLayout>
 
-            <!-- Bottom Breathing Space -->
+            <!-- BOTTOM SPACING -->
 
             <Space
                 android:layout_width="match_parent"
@@ -374,7 +404,7 @@
 
     </ScrollView>
 
-    <!-- ================= FIXED BOTTOM NAVIGATION ================= -->
+    <!-- FIXED BOTTOM NAVIGATION -->
 
     <FrameLayout
         android:id="@+id/navigationContainer"

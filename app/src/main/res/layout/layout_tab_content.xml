@@ -182,7 +182,7 @@
                 android:layout_marginTop="22dp"
                 android:text="PRIVACY &amp; PROTECTION" />
 
-            <!-- ENCRYPTION AND VAULT -->
+            <!-- SECURE VAULT -->
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/toolEncryption"
@@ -221,6 +221,50 @@
                 android:padding="12dp"
                 android:textSize="14sp"
                 android:text="Live Shield Protection"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- ADVANCED SECURITY TOOLS -->
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/toolAdvancedSecurity"
+                style="@style/SentrixSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card"
+                android:gravity="center_vertical"
+                android:padding="12dp"
+                android:drawablePadding="12dp"
+                android:text="Network Shield and Advanced Security Tools"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                app:drawableStartCompat="@drawable/ic_live_shield"
+                app:drawableEndCompat="@drawable/ic_arrow_right"
+                app:drawableTint="@color/primary"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- DEFENSIVE TERMINAL -->
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/toolTerminal"
+                style="@style/SentrixSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card"
+                android:gravity="center_vertical"
+                android:padding="12dp"
+                android:drawablePadding="12dp"
+                android:text="Defensive Terminal"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                app:drawableStartCompat="@drawable/ic_scan"
+                app:drawableEndCompat="@drawable/ic_arrow_right"
+                app:drawableTint="@color/primary"
                 android:clickable="true"
                 android:focusable="true" />
 
